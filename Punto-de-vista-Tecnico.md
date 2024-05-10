@@ -1,15 +1,15 @@
 
-# Arquitectura
+# 1. Arquitectura
 
-## Explicación de cada servicio
-## Spring Security
-## Testing
-## SonarQube
+## - Explicación de cada servicio
+## - Spring Security
+## - Testing
+## - SonarQube
        
-# Despliegue
+# 2. Despliegue
    
-## Elementos
-## DockerFile
-## Docker Compose
-## Jenkins File
-## Experiencia/Problemas implementandolos
+## - Elementos
+## - DockerFile
+## - Docker Compose
+## - Jenkins File
+## - Experiencia/Problemas implementándolos
