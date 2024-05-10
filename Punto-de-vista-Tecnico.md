@@ -7,7 +7,6 @@
        
 # 2. Despliegue
    
-## - Elementos
 ## - DockerFile
 ## - Docker Compose
 ## - Jenkins File
