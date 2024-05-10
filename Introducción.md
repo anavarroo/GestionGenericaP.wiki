@@ -3,8 +3,8 @@
 Aplicación para la gestión de usuarios, operaciones CRUD para el manejo de los mismos con un registro con posibilidad de 2Outh para el registro en ella.
 
 En esta documentación explicamos nuestro proyecto desde dos puntos de vista diferentes:
- - Punto de vista del Usuario, donde explicamos como desplegar el proyecto tanto en local como una configuración  
-# Índice
+ - Punto de vista del Usuario, donde se explica como desplegar el proyecto tanto en local como con contenedores Docker.
+ - Punto de vista técnico, donde se explica la Arquitectura, Elementos del despliegue y problemas/soluciones que nos han surgido.
 
 ## Punto de vista usuario
 1. [Guía de instalación del entorno](#Entorno)
