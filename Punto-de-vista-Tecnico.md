@@ -1,6 +1,71 @@
 # 1. Arquitectura
 
 ## - Explicación de cada servicio
+
+**API Gateway**
+- **Artefacto:** api-gateway
+- **Descripción:** API Gateway para el correcto enrrutamiento de los microservicios.
+- **Dependencias:**
+  - Spring Cloud Starter Gateway
+  - Spring Boot DevTools
+  - Spring Boot Configuration Processor
+  - Project Lombok
+  - Spring Boot Starter Test
+  - Spring Cloud Starter Netflix Eureka Client
+  - jjwt-api
+  - jjwt-impl
+  - jjwt-jackson
+  - Spring Boot Starter Webflux
+
+### Eureka Server (Discovery Server)
+- **Artefacto:** discovery-server
+- **Descripción:** Servidor de descubrimiento de servicios y balanceador de carga(Eureka Server).
+- **Dependencias:**
+  - Spring Cloud Starter Netflix Eureka Server
+  - Spring Boot DevTools
+  - Spring Boot Configuration Processor
+  - Project Lombok
+  - Spring Boot Starter Test
+
+### CRUD Service
+- **Artefacto:** CRUD-service
+- **Descripción:** Microservicio de CRUD de usuarios.
+- **Dependencias:**
+  - Spring Boot Starter Data JPA
+  - Spring Boot Starter Security
+  - Spring Boot Starter Validation
+  - Spring Boot Starter Web
+  - Spring Boot DevTools
+  - MySQL Connector J
+  - Project Lombok
+  - Spring Boot Starter Test
+  - Spring Security Test
+  - Spring Cloud Starter Netflix Eureka Client
+  - jjwt-api
+  - jjwt-impl
+  - jjwt-jackson
+  - jacoco-maven-plugin
+
+### Register Service
+- **Artefacto:** register-service
+- **Descripción:** Microservicio de registro y login.
+- **Dependencias:**
+  - Spring Boot Starter Data JPA
+  - Spring Boot Starter Security
+  - Spring Boot Starter Validation
+  - Spring Boot Starter Web
+  - Spring Boot DevTools
+  - MySQL Connector J
+  - Project Lombok
+  - Spring Boot Starter Test
+  - Spring Security Test
+  - Spring Cloud Starter Netflix Eureka Client
+  - jjwt-api
+  - jjwt-impl
+  - jjwt-jackson
+  - dev.samstevens.totp
+  - jacoco-maven-plugin
+
 ## - Spring Security
 ## - Testing
 ## - SonarQube
