@@ -2,6 +2,8 @@
 
 Aplicación para la gestión de usuarios, operaciones CRUD para el manejo de los mismos con un registro con posibilidad de 2Outh para el registro en ella.
 
+En esta documentación explicamos nuestro proyecto desde dos puntos de vista diferentes:
+ - Punto de vista del Usuario, donde explicamos como desplegar el proyecto tanto en local como una configuración  
 # Índice
 
 ## Punto de vista usuario
