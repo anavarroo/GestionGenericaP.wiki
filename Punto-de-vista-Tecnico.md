@@ -55,11 +55,11 @@
 
 # 3. Automatización con Jenkins
 
-## Instalación de Jenkins
+## - Instalación de Jenkins
 
 - [Instala Jenkins desde aqui](https://www.jenkins.io)
 
-## Inicialización de Jenkins
+## - Inicialización de Jenkins
 
   - Pulsa `Windows + r` y escribe `services.msc`. Busca el servicio de Jenkins, haz click derecho sobre el y dale a iniciar.
   - Abre el navegador y escribe `localhost:8080` (el puerto dependerá del que hayas elegido, pero el predeterminado es el `8080`).
