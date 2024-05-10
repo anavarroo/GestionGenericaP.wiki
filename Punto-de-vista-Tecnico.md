@@ -1,12 +1,12 @@
-# Índice
-1. [Arquitectura](#Arquitectura)
+
+# Arquitectura
 
       - [Explicación de cada servicio](#Servicios)
       - [Spring Security](#Spring-Security)
       - [Testing](#Testing)
       - [SonarQube](#SonarQube)
        
-2. [Despligue](#Despligue)
+# Despligue
    
       - [Elementos](#estructura)
          - DockerFile
