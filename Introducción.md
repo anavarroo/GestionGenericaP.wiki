@@ -6,11 +6,7 @@ En esta documentación explicamos nuestro proyecto desde dos puntos de vista dif
  - Punto de vista del Usuario, donde se explica como desplegar el proyecto tanto en local como con contenedores Docker.
  - Punto de vista técnico, donde se explica la Arquitectura, Elementos del despliegue y problemas/soluciones que nos han surgido.
 
-## Punto de vista usuario
-1. [Guía de instalación del entorno](#Entorno)
-   
-      - [Configuración local](#Configuracion-Local)
-      - [Usando Docker](#ConfiguracionConDocker) 
+
 
 ## Punto de vista técnico
 1. [Arquitectura](#Arquitectura)
