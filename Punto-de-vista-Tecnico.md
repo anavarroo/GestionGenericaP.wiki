@@ -99,30 +99,15 @@ Para asegurar la seguridad de la aplicación, implementamos Spring Security con 
     - Tipo: `Key`
     - Descripción: Clave de firma.
 
-
-
 ## - Testing
+
+Para tener un código que cubra todos los casos de uso posibles, desarrollamos test unitarios con las librerías que nos proporciona JUNIT. Creamos test en los servicios funcionales, como son principalmente CRDU-Service y Register-Service.   
+
 ## - SonarQube
 
-**Verificar Validez del Token**
+Para tener un código de calidad, implementamos SonarQube donde comprobamos buenas practicas de código, posibles brechas de seguridad y cobertura del código. Además, nos apoyamos de la extensión SonarLint para realizar análisis en menor escala a medida que desarrollamos código. 
 
-- **Descripción:** Verifica si un token JWT es válido para los detalles del usuario proporcionados.
-- **Método:** `isTokenValid`
-- **Parámetros:**
-    - `token` - Token JWT a verificar.
-    - `userDetails` - Detalles del usuario.
-- **Respuesta:**
-    - Tipo: `boolean`
-    - Descripción: `true` si el token es válido, `false` en caso contrario.
 
-**Obtener Clave de Firma**
-
-- **Descripción:** Obtiene la clave utilizada para firmar los tokens JWT.
-- **Método:** `getKey`
-- **Respuesta:**
-    - Tipo: `Key`
-    - Descripción: Clave de firma.
-       
 
 ***
 
