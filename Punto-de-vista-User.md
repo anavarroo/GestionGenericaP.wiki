@@ -1,5 +1,5 @@
 
-1. [Guia de instalacion del entorno](#Entorno)
+# Guia de instalación del entorno
    
-      - [Configuracion local](#Configuracion-Local)
-      - [Usando docker](#ConfiguracionConDocker) 
+## Configuracion local
+## Usando docker
