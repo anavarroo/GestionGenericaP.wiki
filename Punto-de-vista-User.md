@@ -13,6 +13,10 @@
 
 ## - Usando Docker
 
+1. Escribe en la terminal el comando `git clone https://github.com/anavarroo/GestionGenericaP.git`
+2. Escribe en la terminal el comando `mvn clean package -DskipTest` para limpiar la aplicación.
+3. Escibe `docker-compose up` para iniciar la aplicación.
+
 # 2. Como usar la aplicación
 
 Al iniciar la aplicación, se presentará una pantalla de autenticación o registro. Para registrarse, se solicitará al usuario ingresar su nombre, apellidos, correo electrónico y contraseña. Además, se ofrecerá la opción de habilitar la autenticación de doble factor (2FA) para una mayor seguridad. Para activar el 2FA, el usuario deberá escanear el código QR generado con Google Authenticator y luego ingresar el código proporcionado.
