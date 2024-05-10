@@ -9,5 +9,16 @@
    
 ## - DockerFile
 ## - Docker Compose
-## - Jenkins File
 ## - Experiencia/Problemas implementándolos
+
+# 3. Automatización con Jenkins
+
+## Instalación de Jenkins
+
+- [Instala Jenkins desde aqui](https://www.jenkins.io)
+
+## Inicialización de Jenkins
+## Configuración de Jenkins
+## Creación y configuración del Pipeline
+## Construcción del proyecto
+## Webhook
