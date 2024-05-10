@@ -107,6 +107,11 @@ Para tener un código que cubra todos los casos de uso posibles, desarrollamos t
 
 Para tener un código de calidad, implementamos SonarQube donde comprobamos buenas practicas de código, posibles brechas de seguridad y cobertura del código. Además, nos apoyamos de la extensión SonarLint para realizar análisis en menor escala a medida que desarrollamos código. 
 
+## - Requisitos del Sistema
+
+- **Java:** Se requiere Java 17 o superior.
+- **Maven:** Se requiere Maven para la gestión de dependencias y la compilación del proyecto.
+- **MySQL:** Se necesita un servidor de base de datos MySQL para el almacenamiento de datos.
 
 
 ***
