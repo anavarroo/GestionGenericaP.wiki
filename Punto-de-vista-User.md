@@ -1,7 +1,7 @@
 
 # 1. Guía de instalación del entorno
    
-## - Configuración local
+## Configuración local
 
 **- Clonar el Repositorio:** Clona este repositorio en tu máquina local.
 
