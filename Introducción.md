@@ -1,6 +1,6 @@
 # Aplicación de Gestión Genérica
 
-Aplicación para la gestión de usuarios. Operaciones CRUD para el manejo de los mismos con un registro con posibilidad de 2Outh para el registro en ella.
+Aplicación para la gestión de usuarios. Operaciones CRUD para el manejo de los mismos con un registro con posibilidad de 2FA para el registro en ella.
 
 Para el desarrollo de la misma usamos tecnologías/herramientas como Spring Boot, Spring Cloud, Spring Security + JWT, API Gateway, Eureka Server, JUnit, SonarQube, SonarLint, MySQL, GitFlow, Swagger, 2OUTH, Docker, Jenkins.
 
