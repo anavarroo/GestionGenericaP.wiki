@@ -1,7 +1,7 @@
 
 # Arquitectura
 
-## Explicación de cada servicio
+- Explicación de cada servicio
 ## Spring Security
 ## Testing
 ## SonarQube
