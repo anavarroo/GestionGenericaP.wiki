@@ -65,11 +65,11 @@
   - Abre el navegador y escribe `localhost:8080` (el puerto dependerá del que hayas elegido, pero el predeterminado es el `8080`).
   - Escribe en el navegador de archivos la ruta que te aparece al ejecutar Jenkins por primera vez, esta te llevara a la contraseña que se establece inicialmente.
 
-## Configuración de Jenkins
+## - Configuración de Jenkins
 
   - Entra el `Administrar Jenkins`, luego pulsa en Tools y configúralo atendiendo a tus necesidades.
 
-## Creación y configuración del Pipeline
+## - Creación y configuración del Pipeline
 
   - Pulsa en `Nueva Tarea` y selecciona `Pipeline`
   - Una vez creada pincha en la casilla `GitHub proyect` e introduce la url de tu proyecto, como por ejemplo, `https://github.com/anavarroo/GestionGenericaP`
@@ -77,11 +77,11 @@
   - Por último personaliza el script según tus necesidades y las tareas que quieras automatizar.
   - Si cambias el `Pipeline` script a `Pipeline script from SCM` seleccionas `git` y pones la url a tu repositorio podrás crear el archivo `Jenkinsfile` en tu proyecto.
 
-## Construcción del proyecto
+## - Construcción del proyecto
 
   - Pulsa en `Construir ahora` y espera a que todos los pasos se ejecuten correctamente, para ver la consola le puedes dar al botón `logs` y ver la consola.
 
-## Webhook
+## - Webhook
 
 Para poder automatizar el proyecto de manera que al hacer un commit se ejecute automáticamente el Jenkins necesitas añadir un webhook a GitHub
 
