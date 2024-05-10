@@ -142,7 +142,7 @@ Para tener un código de calidad, implementamos SonarQube donde comprobamos buen
 - `networks`:
   Al final del archivo, se define una red llamada generics que será utilizada por todos los contenedores para que puedan comunicarse entre sí.
 
-## - Experiencia/Problemas implementándolos
+## - Posibles Problemas implementándolos
 1. Puerto en uso:
    - Asegúrate de que ningún otro programa esté utilizando el puerto especificado.
    - Si el problema persiste, considera cambiar el puerto a uno diferente.
