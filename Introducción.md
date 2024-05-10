@@ -7,19 +7,3 @@ En esta documentación explicamos nuestro proyecto desde dos puntos de vista dif
  - Punto de vista técnico, donde se explica la Arquitectura, Elementos del despliegue y problemas/soluciones que nos han surgido.
 
 
-
-## Punto de vista técnico
-1. [Arquitectura](#Arquitectura)
-
-      - [Explicación de cada servicio](#Servicios)
-      - [Spring Security](#Spring-Security)
-      - [Testing](#Testing)
-      - [SonarQube](#SonarQube)
-       
-3. [Despliegue](#Despligue)
-   
-      - [Elementos](#estructura)
-         - DockerFile
-         - Docker Compose
-         - Jenkins File
-      - [Experiencia/Problemas implementándolos](#Problemas) 
