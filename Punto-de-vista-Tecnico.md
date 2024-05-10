@@ -101,7 +101,7 @@ Para asegurar la seguridad de la aplicación, implementamos Spring Security con 
 
 ## - Testing
 
-Para tener un código que cubra todos los casos de uso posibles, desarrollamos test unitarios con las librerías que nos proporciona JUNIT. Creamos test en los servicios funcionales, como son principalmente CRDU-Service y Register-Service.   
+Para tener un código que cubra todos los casos de uso posibles, desarrollamos test unitarios con las librerías que nos proporciona JUNIT. Creamos test en los servicios funcionales, como son principalmente CRUD-Service y Register-Service.   
 
 ## - SonarQube
 
