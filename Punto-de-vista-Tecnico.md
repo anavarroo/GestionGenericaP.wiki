@@ -1,6 +1,6 @@
 # 1. Arquitectura
 
-## - Explicación de cada servicio:
+## - Explicación de cada servicio
 
 **API Gateway**
 - **Artefacto:** api-gateway
@@ -70,6 +70,9 @@
 ## - Testing
 ## - SonarQube
        
+
+***
+
 # 2. Despliegue
    
 ## - DockerFile
