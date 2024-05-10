@@ -17,7 +17,7 @@
   - jjwt-jackson
   - Spring Boot Starter Webflux
 
-### Eureka Server (Discovery Server)
+**Eureka Server (Discovery Server)**
 - **Artefacto:** discovery-server
 - **Descripción:** Servidor de descubrimiento de servicios y balanceador de carga(Eureka Server).
 - **Dependencias:**
@@ -27,7 +27,7 @@
   - Project Lombok
   - Spring Boot Starter Test
 
-### CRUD Service
+**CRUD Service**
 - **Artefacto:** CRUD-service
 - **Descripción:** Microservicio de CRUD de usuarios.
 - **Dependencias:**
@@ -46,7 +46,7 @@
   - jjwt-jackson
   - jacoco-maven-plugin
 
-### Register Service
+**Register Service**
 - **Artefacto:** register-service
 - **Descripción:** Microservicio de registro y login.
 - **Dependencias:**
