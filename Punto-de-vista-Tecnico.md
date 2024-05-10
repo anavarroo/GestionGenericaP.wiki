@@ -8,8 +8,50 @@
 # 2. Despliegue
    
 ## - DockerFile
+- Dentro de la raíz de la carpeta de cada microservicio añade un documento llamado Dockerfile.
+- Agrega `FROM tuJDK`. Este comando especifica la imagen base que se utilizará para construir la imagen de Docker. Esto significa que nuestra aplicación se ejecutará en un entorno Java dentro de un contenedor Docker basado en `tuJDK`.
+- La siguiente línea es `COPY target/nombreArchivo-SNAPSHOT.jar tuApodoArchivo.jar`. Este comando copia el archivo JAR de la aplicación de destino (nombreArchivo-0.0.1-SNAPSHOT.jar) desde el directorio target del sistema de archivos del host al directorio raíz del contenedor Docker, y le da el nombre tuApodoArchivo.jar.
+- Por último, tenemos `ENTRYPOINT ["java", "-jar", "discovery-server.jar"]`. Esto significa que nuestra aplicación Spring Boot se ejecutará cuando se inicie el contenedor Docker.
+
 ## - Docker Compose
+[Ver archivo docker-compose.yml](docker-compose.yml)
+- `version`: '4'. Este indica la versión de Docker Compose que se utilizará para interpretar el archivo. En este caso, se está utilizando la versión 4 de Docker Compose.
+- `services`:
+  Aquí comienza la sección donde se definen los servicios que se ejecutarán como contenedores Docker.
+- `register-db`:
+  Este es el primer servicio definido y se refiere al contenedor de la base de datos MySQL que se utilizará en el sistema. register-db es el nombre del servicio.
+- `container_name`: register-db
+  Esto establece el nombre del contenedor como register-db.
+- `image`: mysql:5
+  Esta línea especifica la imagen de Docker que se utilizará para crear el contenedor de MySQL. En este caso, se está utilizando la imagen oficial de MySQL con la versión 5.
+- `restart`: always
+  Esta configuración indica que el contenedor se reiniciará automáticamente en caso de fallo o reinicio del sistema.
+- `environment`:
+  Aquí se definen las variables de entorno que se pasarán al contenedor. En este caso, se establece la contraseña de root de MySQL y el nombre de la base de datos.
+- `ports`:
+  Esta sección mapea los puertos del contenedor al host. En este caso, el puerto 3306 del contenedor MySQL se mapea al puerto 3307 del host.
+- `networks`:
+  Aquí se especifica la red a la que pertenecerá el contenedor.
+  Los siguientes bloques (register-service, crud-service, discovery-server, api-gateway) siguen una estructura similar, pero para cada uno se especifica su propio contenedor, imagen, puertos, variables de entorno y red.
+- `networks`:
+  Al final del archivo, se define una red llamada generics que será utilizada por todos los contenedores para que puedan comunicarse entre sí.
+
 ## - Experiencia/Problemas implementándolos
+1. Puerto en uso:
+   - Asegúrate de que ningún otro programa esté utilizando el puerto especificado.
+   - Si el problema persiste, considera cambiar el puerto a uno diferente.
+2. Problemas de Conexión del Microservicio a la Base de Datos:
+  - Verifica que todos los atributos necesarios estén configurados correctamente para la conexión a la base de datos.
+  - Confirma que tanto el DATABASE_USERNAME como el DATABASE_PASSWORD coincidan con las credenciales configuradas en la base de datos.
+  - Aunque un microservicio no se comunique directamente con la base de datos, es necesario proporcionar la misma configuración en el archivo docker-compose.yml.
+3. Problemas de Comunicación entre el Cliente y el Servidor:
+  - Asegúrate de que las rutas estén correctamente configuradas en tu controlador.
+  - Verifica que al levantar los contenedores, cada uno de ellos utilice el archivo .jar correspondiente.
+4. Problemas de Recursos Insuficientes:
+  - Si los contenedores se detienen inesperadamente, verifica si hay suficientes recursos asignados a Docker. Puedes ajustar la asignación de recursos en la configuración de Docker Desktop.
+  - También puedes ejecutar el comando ``docker system prune -a`` para eliminar todos los datos antiguos y que no haya ningún posible conflicto con los actuales.
+5. Errores de Compilación:
+   - Si encuentras errores de compilación al construir las imágenes Docker, verifica que todas las dependencias estén correctamente configuradas y que el código esté actualizado. Ejecuta mvn clean install para asegurarte de que todas las dependencias se resuelvan correctamente.
 
 # 3. Automatización con Jenkins
 
