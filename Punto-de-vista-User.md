@@ -1,5 +1,12 @@
 
-# Guia de instalación del entorno
+# Guía de instalación del entorno
    
-## Configuracion local
-## Usando docker
+## Configuración local
+## Usando Docker
+
+# Como usar la aplicación
+
+## Login/Registro
+## Aprobación de usuarios
+## CRUD Usuarios
+
