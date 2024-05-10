@@ -1,6 +1,6 @@
 # 1. Arquitectura
 
-## - Explicación de cada servicio
+## - Detalles de cada servicio
 
 **API Gateway**
 - **Artefacto:** api-gateway
