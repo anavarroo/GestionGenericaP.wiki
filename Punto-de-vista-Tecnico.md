@@ -167,15 +167,18 @@ Para tener un código de calidad, implementamos SonarQube donde comprobamos buen
 ## Nuestros propios problemas
 
 - Creacion del docker compose dentro de la carpeta de un servicio.
+
 Haciendo un analisis de de como levantaba todo, puertos y configuraciones: 
-Viendo los logs en docker desktop:
+  Viendo los logs en docker desktop:
 ![image](https://github.com/anavarroo/GestionGenericaP/assets/117681310/b9f3028e-1eb3-4c74-a147-da515524f3a3)
 
-Usando docker ps:
-![image](https://github.com/anavarroo/GestionGenericaP/assets/117681310/4d4e8c70-383d-4143-883e-e72edfea888d)
+  Usando docker ps:
+![image](https://github.com/anavarroo/GestionGenericaP/assets/117681310/d8b2a7e3-6864-4e4b-a0b2-69372ab6e746)
 
-Usando en cmd: netstat -ano:
+  Usando en cmd: netstat -ano:
 ![image](https://github.com/anavarroo/GestionGenericaP/assets/117681310/81c328a9-432b-433b-a190-b713698021e1)
+
+Nos dimos cuenta que los puertos no estaban funcionando correctamente, por lo que decidimos reorganizar todo. Sacar el docker-compose a un sitio apartado y levantar las imagenes 1 a 1 correctamente.
 
 
 
