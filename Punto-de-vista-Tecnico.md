@@ -199,6 +199,7 @@ Nos dimos cuenta que los puertos no estaban funcionando correctamente, por lo qu
 ## - Configuración de Jenkins
 
   - Entra el `Administrar Jenkins`, luego pulsa en Tools y configúralo atendiendo a tus necesidades.
+     -Añadir Sonar a Jenkins: 
 
 ## - Creación y configuración del Pipeline
 
