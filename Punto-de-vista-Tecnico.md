@@ -203,7 +203,7 @@ Nos dimos cuenta que los puertos no estaban funcionando correctamente, por lo qu
 
 ## SonarQube en Jenkins
 
-Los pasos a realizar para añadir SonarQube a Jenkins son los siguientes
+Los pasos a realizar para añadir SonarQube a Jenkins son los siguientes:
 1. Instalar el Plugin llamado SonarQube Scanner for Jenkins
 2. Ir a la configuración de SonarQube
 3. Ir al apartado de Security y crear un Token de tipo Global Analisis Token
@@ -225,7 +225,7 @@ Los pasos a realizar para añadir SonarQube a Jenkins son los siguientes
               }
            }
        }    
-13. Una vez que añades esto donde tanto el InstallationName como el credentialsId son los ids que has creado en el apartado 8
+13. Una vez que añades esto, tanto el InstallationName como el credentialsId son los ids que has creado en el apartado 8
 14. Una vez hecho el paso 13, solo tienes que construir el proyecto y ya tienes SonarQube en Jenkins 
 
 ## - Creación y configuración del Pipeline
