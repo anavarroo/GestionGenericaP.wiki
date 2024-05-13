@@ -164,6 +164,22 @@ Para tener un código de calidad, implementamos SonarQube donde comprobamos buen
 5. Errores de Compilación:
    - Si encuentras errores de compilación al construir las imágenes Docker, verifica que todas las dependencias estén correctamente configuradas y que el código esté actualizado. Ejecuta mvn clean install para asegurarte de que todas las dependencias se resuelvan correctamente.
 
+## Nuestros propios problemas
+
+- Creacion del docker compose dentro de la carpeta de un servicio.
+Haciendo un analisis de de como levantaba todo, puertos y configuraciones: 
+Viendo los logs en docker desktop:
+![image](https://github.com/anavarroo/GestionGenericaP/assets/117681310/b9f3028e-1eb3-4c74-a147-da515524f3a3)
+
+Usando docker ps:
+![image](https://github.com/anavarroo/GestionGenericaP/assets/117681310/4d4e8c70-383d-4143-883e-e72edfea888d)
+
+Usando en cmd: netstat -ano:
+![image](https://github.com/anavarroo/GestionGenericaP/assets/117681310/81c328a9-432b-433b-a190-b713698021e1)
+
+
+
+
 
 # 3. Automatización con Jenkins
 
