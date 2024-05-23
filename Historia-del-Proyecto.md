@@ -12,7 +12,7 @@ Para el desarrollo del mismo hemos seguido la Metodología Ágil SCRUM y usado l
 
 En cada Spring hemos abarcado las siguientes tareas y tecnologías: 
 
-### SPRINT 1 (22-26 de Abril)
+### Sprint 1 (22-26 de Abril)
 
 - Seguimiento de buenas practicas SOLID.
 - Creación del esqueleto básico (BackEnd) con Spring Boot, JPA, MySQL, Maven.
@@ -20,7 +20,7 @@ En cada Spring hemos abarcado las siguientes tareas y tecnologías:
 - Gestión de usuarios (CRUD-Service) + Test Unitarios con JUnit.
 - Instalación, configuración y testeo de SonarLint y SonarQube.
 
-### SPRINT 2 (29 de Abril - 3 de Mayo)
+### Sprint 2 (29 de Abril - 3 de Mayo)
 
 - Aplicar GitFlow al proyecto para un correcto control de versiones
 - Implementación de Servicio de registro/login (Register-Service) en la aplicación + Spring Security + 2FA con QR.
@@ -28,7 +28,7 @@ En cada Spring hemos abarcado las siguientes tareas y tecnologías:
 - Detalles de diseño del FrontEnd.
 - Modularizar el BackEnd en servicios independientes + API Gateway + Eureka Server.
 
-### SPRINT 3 (6-10 de Mayo)
+### Sprint 3 (6-10 de Mayo)
 
 - Uso de Docker/Docker Compose para crear contenedores de los servicios.
 - Pruebas de los contenedores desplegados.
@@ -38,12 +38,12 @@ En cada Spring hemos abarcado las siguientes tareas y tecnologías:
 - Detalles de diseño del FrontEnd.
 - Creación de la documentación del proyecto (Punto de vista técnico y del usuario).
 
-### SPRINT 4 (13-17 de Mayo)
+### Sprint 4 (13-17 de Mayo)
 
 - Cambio de todo el FrontEnd a Angular.
 - Despliegue en Azure usando Kubernetes y automatizándolo con el WorkFlow de GitHub Actions.
 
-### SPRINT 5 (20-24 de Mayo)
+### Sprint 5 (20-24 de Mayo)
 
 - Auditar todo el trafico REQUESTS de la aplicación con un servicio independiente (Audit-Service)
 - Implementación de aspectos con Spring AOP.
