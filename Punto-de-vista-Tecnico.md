@@ -2,7 +2,7 @@
 
 ## - Detalles de cada servicio
 
-**API Gateway**
+### **API Gateway**
 - **Artefacto:** api-gateway
 - **Descripción:** API Gateway para el correcto enrrutamiento de los microservicios.
 - **Dependencias:**
@@ -17,7 +17,7 @@
   - jjwt-jackson
   - Spring Boot Starter Webflux
 
-**Eureka Server (Discovery Server)**
+### **Eureka Server (Discovery Server)**
 - **Artefacto:** discovery-server
 - **Descripción:** Servidor de descubrimiento de servicios y balanceador de carga(Eureka Server).
 - **Dependencias:**
@@ -27,7 +27,7 @@
   - Project Lombok
   - Spring Boot Starter Test
 
-**CRUD Service**
+### **CRUD Service**
 - **Artefacto:** CRUD-service
 - **Descripción:** Microservicio de CRUD de usuarios.
 - **Dependencias:**
@@ -46,7 +46,7 @@
   - jjwt-jackson
   - jacoco-maven-plugin
 
-**Register Service**
+### **Register Service**
 - **Artefacto:** register-service
 - **Descripción:** Microservicio de registro y login.
 - **Dependencias:**
@@ -66,7 +66,7 @@
   - dev.samstevens.totp
   - jacoco-maven-plugin
 
-**Audit Service**
+### **Audit Service**
 - **Artefacto:** audit-service
 - **Descripción:** Servicio para gestionar la auditoría de usuarios.
 - **Dependencias:**
@@ -79,6 +79,38 @@
   - Lombok (opcional, para la generación de código boilerplate)
   - Spring Cloud Commons
   - Spring Cloud Starter Netflix Eureka Client
+
+#### Funcionamiento de la Clase de Auditoría de Usuarios
+
+La clase de auditoría de usuarios es un componente diseñado para registrar información sobre las acciones realizadas por los usuarios en un sistema. Este registro es fundamental para mantener un seguimiento de las actividades del usuario y puede ser utilizado para diversos fines, como la seguridad, la resolución de problemas y la generación de informes.
+
+#### Componentes Principales
+
+1. **Modelo de Auditoría (`AuditingData`)**:
+   - Este modelo define la estructura de los datos que se registrarán durante la auditoría. Contiene campos como el ID de la auditoría, el autor de la acción, la fecha de creación y el tipo de solicitud (endpoint) realizada.
+   - Anotado con `@Entity`, este modelo se mapea a una tabla en la base de datos a través de JPA (Java Persistence API).
+   - La anotación `@Data` de Lombok simplifica la generación de getters, setters y otros métodos de acceso a los campos.
+   
+2. **Repositorio de Auditoría (`AuditorRepositoryI`)**:
+   - Este repositorio define las operaciones de persistencia para el modelo de auditoría. Extiende `JpaRepository` de Spring Data JPA, lo que proporciona métodos predefinidos para realizar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) en la base de datos.
+   
+3. **Servicio de Auditoría (`AuditingServiceI` y `AuditingServiceImpl`)**:
+   - La interfaz `AuditingServiceI` define los métodos que deben implementarse para gestionar la auditoría.
+   - La clase `AuditingServiceImpl` proporciona la implementación concreta de estos métodos. En este caso, el método `saveAudit` guarda la información de auditoría en la base de datos utilizando el repositorio correspondiente.
+   
+4. **Controlador de Auditoría (`AuditingController`)**:
+   - El controlador maneja las solicitudes HTTP relacionadas con la auditoría de usuarios. En este caso, el controlador tiene un punto final (`/api/audit`) para recibir y procesar las solicitudes de auditoría mediante el método `createAudit`.
+   - El controlador utiliza el servicio de auditoría para guardar los datos de auditoría recibidos en el cuerpo de la solicitud HTTP.
+
+#### Flujo de Funcionamiento
+
+1. Cuando se realiza una solicitud HTTP POST al punto final `/api/audit`, el controlador `AuditingController` captura la solicitud.
+2. El controlador extrae los datos de auditoría del cuerpo de la solicitud y los pasa al servicio de auditoría (`AuditingServiceImpl`).
+3. El servicio de auditoría guarda los datos de auditoría en la base de datos utilizando el repositorio de auditoría (`AuditorRepositoryI`).
+4. Una vez que se completa la operación de guardado, se devuelve una respuesta HTTP con el objeto de auditoría guardado, junto con un código de estado 201 (CREATED).
+
+Este flujo asegura que todas las solicitudes de auditoría sean registradas y almacenadas de manera adecuada en la base de datos, proporcionando así un registro detallado de las acciones realizadas por los usuarios en el sistema.
+
 
 ## - Spring Security
 
