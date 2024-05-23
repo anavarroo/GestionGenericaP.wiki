@@ -355,15 +355,15 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 ## Calcular el número de usuarios a través de la fecha de creación.
 ![Número de usuarios](https://imgur.com/G5k7WLi)
 ## Calcular el número de modificaciones de perfiles en la aplicación
-![Número de usuarios](https://imgur.com/icg2Eia)
+![Número de modificaciones](https://imgur.com/icg2Eia)
 ## Calcular el porcentaje de usuarios que crean y modifican en la aplicación anualmente
-![Número de usuarios](https://imgur.com/QwfxzwO)
+![Porcentaje](https://imgur.com/QwfxzwO)
 ## Calcular la edad media de los usuarios 
-![Número de usuarios](https://imgur.com/URRGuIZ)
+![Edad Media](https://imgur.com/URRGuIZ)
 ## Calcular la hora punta de la creación de usuarios
-![Número de usuarios](https://imgur.com/R2WsSbN)
+![Hora Punta](https://imgur.com/R2WsSbN)
 ## Calcular el número de usuarios entre rangos de edad
-![Número de usuarios](https://imgur.com/7fizk4a)
+![Rango de Edad](https://imgur.com/7fizk4a)
 
 
 
