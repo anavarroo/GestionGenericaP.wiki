@@ -47,7 +47,7 @@ En el archivo de configuración `application.yml`, se definen las rutas y los mi
 - Cada ruta está asociada a un microservicio específico, y se especifica el filtro de autenticación `AuthenticationFilter` para las rutas que requieren autenticación JWT.
 
 
-### **Eureka Server (Discovery Server)**
+### **- Eureka Server (Discovery Server)**
 - **Artefacto:** discovery-server
 - **Descripción:** Servidor de descubrimiento de servicios y balanceador de carga(Eureka Server).
 - **Dependencias:**
@@ -178,7 +178,7 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
 
 
 
-### **Register Service**
+### **- Register Service**
 - **Artefacto:** register-service
 - **Descripción:** Microservicio de registro y login.
 - **Dependencias:**
