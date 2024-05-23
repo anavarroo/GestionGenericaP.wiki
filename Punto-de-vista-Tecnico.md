@@ -299,7 +299,7 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
 - **Objetivo**: Controlador para la gestión de autenticación.
 
 
-## **Audit Service**
+### **Audit-Service**
 - **Artefacto:** audit-service
 - **Descripción:** Servicio para gestionar la auditoría de usuarios.
 - **Dependencias:**
