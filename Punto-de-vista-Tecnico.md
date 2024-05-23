@@ -448,7 +448,7 @@ Para tener un código de calidad, implementamos SonarQube donde comprobamos buen
 5. Errores de Compilación:
    - Si encuentras errores de compilación al construir las imágenes Docker, verifica que todas las dependencias estén correctamente configuradas y que el código esté actualizado. Ejecuta mvn clean install para asegurarte de que todas las dependencias se resuelvan correctamente.
 
-## Nuestros propios problemas
+## - Nuestros propios problemas
 
 - Creacion del docker compose dentro de la carpeta de un servicio.
 
