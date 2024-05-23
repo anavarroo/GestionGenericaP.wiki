@@ -644,7 +644,7 @@ Con la **programación de Spring Orientada a Aspectos** conseguimos una depuraci
 Aquí mostramos un ejemplo: 
 ![image](https://github.com/anavarroo/GestionGenericaP/assets/117681310/5d97c28e-05b7-4fe0-bf57-d44314431deb)
 
-Donde con: "c.v.a.aspects.RequestMetricsAspect       : Fecha y hora: 2024-05-23 18:13:23 - IP del cliente: 172.29.0.9 - Request: POST /auth/register [Content-Type: application/json, User-Agent: axios/1.6.8] - Estado: Entrante - Codigo de respuesta: 200 - ID de trace: 4ebf24c2-8fde-4632-acc0-d173c56aed8c - Duracion: 2 ms"
+Donde con: `c.v.a.aspects.RequestMetricsAspect       : Fecha y hora: 2024-05-23 18:13:23 - IP del cliente: 172.29.0.9 - Request: POST /auth/register [Content-Type: application/json, User-Agent: axios/1.6.8] - Estado: Entrante - Codigo de respuesta: 200 - ID de trace: 4ebf24c2-8fde-4632-acc0-d173c56aed8c - Duracion: 2 ms`
 
 Donde sacamos informacion del log de la Request como: 
 
