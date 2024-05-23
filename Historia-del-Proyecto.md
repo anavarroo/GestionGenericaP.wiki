@@ -33,8 +33,7 @@ En cada Spring hemos abarcado las siguientes tareas y tecnologías:
 - Uso de Docker/Docker Compose para crear contenedores de los servicios.
 - Pruebas de los contenedores desplegados.
 - DevOps: 
-   - Con Jenkins, donde creamos un pipeline que realiza : Build, Test Unitarios, SonarQube, Docker imágenes, subida de contenedores a Docker Hub 
-Automatización donde por cada COMMIT al repositorio de GitHub, se ejecuta el Pipeline de Jenkins.
+   - Con Jenkins, donde creamos un pipeline que realiza : Build, Test Unitarios, SonarQube, Docker imágenes, subida de contenedores a Docker Hub + Automatización donde por cada COMMIT al repositorio de GitHub, se ejecuta el Pipeline de Jenkins.
   - Con GitHub Actions para facilitar la automatización del workflow (pipeline e Jenkins) al hacer el commit.
 - Detalles de diseño del FrontEnd.
 - Creación de la documentación del proyecto (Punto de vista técnico y del usuario).
