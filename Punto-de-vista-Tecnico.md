@@ -143,6 +143,109 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
   - dev.samstevens.totp
   - jacoco-maven-plugin
 
+#### Modelos de Persistencia
+
+#### User
+- **Propósito**: Representa los datos de un usuario en el sistema.
+- **Atributos**:
+  - `id`: Identificador único del usuario.
+  - `nombre`, `apellidos`, `edad`: Detalles personales del usuario.
+  - `correo`: Correo electrónico del usuario (único).
+  - `direccion`, `telefono`: Datos de contacto del usuario.
+  - `contrasena`: Contraseña del usuario.
+  - `estado`: Estado de aprobación del registro.
+  - `role`: Rol del usuario.
+  - `mfaEnabled`: Indica si la autenticación de doble factor está habilitada.
+  - `secret`: Clave secreta para la autenticación de doble factor.
+  - `createDate`, `editionDate`: Fechas de creación y edición del usuario.
+
+#### UserDtoRegister
+- **Propósito**: DTO para registrar nuevos usuarios.
+- **Atributos**:
+  - `nombre`, `apellidos`, `correo`: Detalles personales y correo electrónico del usuario.
+  - `mfaEnabled`, `secret`: Configuración de autenticación de doble factor.
+
+#### UserDto
+- **Propósito**: DTO para representar los datos del usuario.
+- **Atributos**: Similar a UserDtoRegister, incluyendo detalles personales, contacto, configuración de doble factor, y secreto.
+
+#### AuditingDataDto
+- **Propósito**: DTO para datos de auditoría.
+- **Atributos**:
+  - `id`: Identificador único del registro de auditoría.
+  - `createdBy`: Usuario que creó la entrada de auditoría.
+  - `createdDate`: Fecha de creación de la entrada de auditoría.
+  - `typeRequest`: Tipo de solicitud auditada.
+
+#### Manejo de Excepciones
+
+#### CustomExceptionHandler
+- **Propósito**: Maneja las excepciones personalizadas lanzadas en la aplicación.
+- **Excepciones Manejadas**:
+  - `UsernameNotFoundException`: Maneja la excepción cuando no se encuentra un usuario.
+  - `UsuarioNoHabilitadoExeption`: Maneja la excepción cuando un usuario no está habilitado.
+
+#### Configuración y Cliente HTTP
+
+#### AppConfig
+- **Propósito**: Configura beans necesarios para la aplicación.
+- **Beans**:
+  - `restTemplate`: Configura un bean RestTemplate para realizar solicitudes HTTP.
+
+#### RestClient
+- **Propósito**: Cliente HTTP para enviar datos de auditoría al servicio de auditoría.
+- **Funcionalidades**:
+  - `sendAudit`: Envía datos de auditoría al servicio de auditoría.
+
+#### Clase `AuthResponse`
+- **Objetivo**: Representa una respuesta de autenticación.
+- **Atributos**:
+  - `token`: El token de autenticación generado.
+  - `mfaEnabled`: Indica si la autenticación multifactor está habilitada.
+  - `secretImageUri`: URI de la imagen secreta utilizada para la autenticación multifactor.
+
+#### Clase `LoginRequest`
+- **Objetivo**: Representa una solicitud de inicio de sesión.
+- **Atributos**:
+  - `correo`: El nombre de usuario o correo electrónico proporcionado en la solicitud de inicio de sesión.
+  - `contrasena`: La contraseña proporcionada en la solicitud de inicio de sesión.
+
+#### Clase `RegisterRequest`
+- **Objetivo**: Representa una solicitud de registro enviada por el usuario.
+- **Atributos**:
+  - `nombre`: El nombre proporcionado en la solicitud de registro.
+  - `apellidos`: Los apellidos proporcionados en la solicitud de registro.
+  - `edad`: La edad proporcionada en la solicitud de registro.
+  - `correo`: El correo electrónico proporcionado en la solicitud de registro.
+  - `direccion`: La dirección proporcionada en la solicitud de registro.
+  - `telefono`: El número de teléfono proporcionado en la solicitud de registro.
+  - `contrasena`: La contraseña proporcionada en la solicitud de registro.
+  - `estado`: El estado del usuario en la solicitud de registro.
+  - `mfaEnabled`: Indica si la autenticación multifactor está habilitada en la solicitud de registro.
+  - `secret`: El secreto para la autenticación multifactor proporcionado en la solicitud de registro.
+
+#### Clase `VerificationRequest`
+- **Objetivo**: Representa una solicitud de verificación.
+- **Atributos**:
+  - `email`: El correo electrónico para la verificación.
+  - `code`: El código de verificación.
+
+#### Clase `JWTAuthenticationFilter`
+- **Objetivo**: Filtro para autenticación basada en JWT. Extrae el token del encabezado de autorización, valida el token y establece la autenticación en el contexto de seguridad.
+
+#### Clase `AuthServiceImpl`
+- **Objetivo**: Implementación del servicio de autenticación.
+
+#### Clase `JWTServiceImpl`
+- **Objetivo**: Implementación del servicio para la gestión de tokens JWT.
+
+#### Clase `TwoFactorAuthenticationService`
+- **Objetivo**: Servicio para la autenticación de dos factores (2FA).
+
+#### Clase `AuthController`
+- **Objetivo**: Controlador para la gestión de autenticación.
+
+
 ### **Audit Service**
 - **Artefacto:** audit-service
 - **Descripción:** Servicio para gestionar la auditoría de usuarios.
