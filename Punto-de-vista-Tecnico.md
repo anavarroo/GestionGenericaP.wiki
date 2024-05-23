@@ -66,6 +66,20 @@
   - dev.samstevens.totp
   - jacoco-maven-plugin
 
+**Audit Service**
+- **Artefacto:** audit-service
+- **Descripción:** Servicio para gestionar la auditoría de usuarios.
+- **Dependencias:**
+  - Spring Boot Starter
+  - Spring Boot DevTools (opcional, para desarrollo)
+  - MySQL Connector J
+  - Spring Boot Starter Web
+  - Spring Boot Starter Test
+  - Spring Boot Starter Data JPA
+  - Lombok (opcional, para la generación de código boilerplate)
+  - Spring Cloud Commons
+  - Spring Cloud Starter Netflix Eureka Client
+
 ## - Spring Security
 
 Para asegurar la seguridad de la aplicación, implementamos Spring Security con JWT. Este apartado consta con métodos como: 
