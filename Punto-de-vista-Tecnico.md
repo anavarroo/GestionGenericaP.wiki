@@ -122,30 +122,33 @@ Para tener un código de calidad, implementamos SonarQube donde comprobamos buen
 - Dentro de la raíz de la carpeta de cada microservicio añade un documento llamado Dockerfile.
 - Agrega `FROM tuJDK`. Este comando especifica la imagen base que se utilizará para construir la imagen de Docker. Esto significa que nuestra aplicación se ejecutará en un entorno Java dentro de un contenedor Docker basado en `tuJDK`.
 - La siguiente línea es `COPY target/nombreArchivo-SNAPSHOT.jar tuApodoArchivo.jar`. Este comando copia el archivo JAR de la aplicación de destino (nombreArchivo-0.0.1-SNAPSHOT.jar) desde el directorio target del sistema de archivos del host al directorio raíz del contenedor Docker, y le da el nombre tuApodoArchivo.jar.
-- Por último, tenemos `ENTRYPOINT ["java", "-jar", "discovery-server.jar"]`. Esto significa que nuestra aplicación Spring Boot se ejecutará cuando se inicie el contenedor Docker.
+- Por último, tenemos `ENTRYPOINT ["java", "-jar", "nombreArchivo.jar"]`. Esto significa que nuestra aplicación Spring Boot se ejecutará cuando se inicie el contenedor Docker.
 
 ## - Docker Compose
-[Ver archivo docker-compose.yml](docker-compose.yml)
+[Ver archivo docker-compose.yml](https://github.com/anavarrooo/GestionGenericaP/blob/main/docker-compose.yml)
 - `version`: '4'. Este indica la versión de Docker Compose que se utilizará para interpretar el archivo. En este caso, se está utilizando la versión 4 de Docker Compose.
 - `services`:
   Aquí comienza la sección donde se definen los servicios que se ejecutarán como contenedores Docker.
-- `register-db`:
-  Este es el primer servicio definido y se refiere al contenedor de la base de datos MySQL que se utilizará en el sistema. register-db es el nombre del servicio.
-- `container_name`: register-db
-  Esto establece el nombre del contenedor como register-db.
-- `image`: mysql:5
-  Esta línea especifica la imagen de Docker que se utilizará para crear el contenedor de MySQL. En este caso, se está utilizando la imagen oficial de MySQL con la versión 5.
-- `restart`: always
-  Esta configuración indica que el contenedor se reiniciará automáticamente en caso de fallo o reinicio del sistema.
-- `environment`:
-  Aquí se definen las variables de entorno que se pasarán al contenedor. En este caso, se establece la contraseña de root de MySQL y el nombre de la base de datos.
-- `ports`:
-  Esta sección mapea los puertos del contenedor al host. En este caso, el puerto 3306 del contenedor MySQL se mapea al puerto 3307 del host.
+- `generics-db`:
+  Contenedor de la base de datos MySQL que se utilizará en el sistema. 
+- `generics-db-audit`:
+  Contenedor de la base de datos MySQL de auditoria de usuarios que se utilizará en el sistema. 
+- `register-service`:
+  Contenedor del servicio de registro y login de la aplicación.
+- `crud-service`:
+  Contenedor del servicio de funciones CRUD del usuario.
+- `audit-service`
+  Contenedor del servicio de auditoria de usuarios.
+- `generics-front`:
+  Contenedor del servicio del front con Node.js
+- `api-gateway`:
+  Contenedor del servico de la api-gateway para redirigor a los otros servicios.
+- `discovery-server`:
+  Contenedor del servicio de eureka para balancear la carga de los servicios.
 - `networks`:
-  Aquí se especifica la red a la que pertenecerá el contenedor.
-  Los siguientes bloques (register-service, crud-service, discovery-server, api-gateway) siguen una estructura similar, pero para cada uno se especifica su propio contenedor, imagen, puertos, variables de entorno y red.
-- `networks`:
-  Al final del archivo, se define una red llamada generics que será utilizada por todos los contenedores para que puedan comunicarse entre sí.
+  Red específica definida para los contenedores.
+- `volumes`:
+  Volumenes para guardar los datos de cada base de datos sin que se pierdan al parar docker.
 
 ## - Posibles Problemas implementándolos
 1. Puerto en uso:
@@ -180,11 +183,9 @@ Haciendo un analisis de de como levantaba todo, puertos y configuraciones:
 
 Nos dimos cuenta que los puertos no estaban funcionando correctamente, por lo que decidimos reorganizar todo. Sacar el docker-compose a un sitio apartado y levantar las imagenes 1 a 1 correctamente.
 
+# 3. Automatización
 
-
-
-
-# 3. Automatización con Jenkins
+# - JENKINS
 
 ## - Instalación de Jenkins
 
@@ -199,34 +200,6 @@ Nos dimos cuenta que los puertos no estaban funcionando correctamente, por lo qu
 ## - Configuración de Jenkins
 
   - Entra el `Administrar Jenkins`, luego pulsa en Tools y configúralo atendiendo a tus necesidades.
-     -Añadir Sonar a Jenkins: 
-
-## SonarQube en Jenkins
-
-Los pasos a realizar para añadir SonarQube a Jenkins son los siguientes:
-1. Instalar el Plugin llamado SonarQube Scanner for Jenkins
-2. Ir a la configuración de SonarQube
-3. Ir al apartado de Security y crear un Token de tipo Global Analisis Token
-4. Ir a la configuración de Jenkins en el Panel de control y ir a la configuración llamada System
-5. Una vez que estés en System, te encuentras con el apartado SonarQube servers
-6. Añadir un Servidor de Sonar donde te pedirá un nombre y la URL del Servidor
-7.  Añadir un Server authentication token donde en el apartado Kind tienes que seleccionar secret text
-8. Una vez que seleccionas secret text, en el apartado secret tienes que añadir el token creado en el apartado 3 y añades un nombre para el ID.
-9. Una vez que lo añades, lo seleccionas en el el apartado Server authentication token.
-10.  En el Pipeline, creamos un Stage con el nombre SonarQube
-11. Creamos un Steps donde utilizando la función dir para para cambiar el directorio
-12. ```groovy
-    stage ('Sonarqube') {
-    steps {
-    dir('CRUD-service') {
-          withSonarQubeEnv(installationName: 'Token', credentialsId: 'Token') {
-          bat 'mvn clean package sonar:sonar'
-                  }
-              }
-           }
-       }    
-13. Una vez que añades esto, tanto el InstallationName como el credentialsId son los ids que has creado en el apartado 8
-14. Una vez hecho el paso 13, solo tienes que construir el proyecto y ya tienes SonarQube en Jenkins 
 
 ## - Creación y configuración del Pipeline
 
@@ -255,3 +228,86 @@ Hay que tener en cuenta que si estas ejecutando Jenkins en tu servidor local (`l
   - Cuando hayas introducido el token pon el siguiente comando, `ngrok http http://localhost:8080`, ajusta el puesto al que tengas levantado.
   - Cuando hayas hecho eso Ngrok habrá creado un túnel seguro hacia tu servidor local y te proporciona una URL pública que redirige al servidor local.
   - Por último introduce la url que te proporciona Ngrok en tu webhook.
+
+# - Git Actions
+
+## - Creación del workflow. [Ejemplo workflow](https://github.com/anavarrooo/GestionGenericaP/blob/main/.github/workflows/docker-hub.yml)
+
+- Crea en la raíz del proyecto una carpeta `.github` y dentro una carpeta `workflows`.
+- Dentro de esta carpeta podrás definir los workflows que necesites. Puedes definir tantos como funciones quieras automatizar. La extensión de este archivo es `.yml`.
+
+## - Ajuste en GitHub
+
+- Podrás ver tu workflow ejecutarse en la pestaña de `Actions` que hay en tu repositorio de GitHub.
+- Para definir usuarios y contraseñas, dirígete a la pestaña `Settings` del repositorio. Dentro de esta, abre `Secrets and Variables` y pulsa en `Actions`. Ahí podrás definir tus usuarios y contraseñas para no hardcodearlos en el código.
+
+## - Explicación del archivo workflow
+
+El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es donde defines las acciones que deseas automatizar en tu repositorio. Aquí hay una explicación de los elementos clave que puedes incluir en este archivo:
+
+- **Nombre del archivo:** Normalmente se encuentra en la ruta `.github/workflows` en tu repositorio y tiene una extensión `.yml`.
+  
+- **Eventos de activación:** Puedes especificar cuándo quieres que se active el workflow, como un push a una rama específica, la creación de una nueva versión, etc.
+
+- **Jobs:** Un workflow puede contener uno o más "jobs", que son unidades de trabajo independientes. Cada job se ejecuta en un entorno separado y puede contener una serie de pasos para realizar tareas específicas.
+
+- **Pasos (steps):** Cada job está compuesto por una serie de pasos, que son las acciones individuales que se realizan durante la ejecución del job. Estos pasos pueden incluir la compilación del código, la ejecución de pruebas, el despliegue de la aplicación, entre otros.
+
+- **Acciones (actions):** Puedes utilizar acciones predefinidas de GitHub o acciones personalizadas para realizar tareas específicas en tus pasos. Estas acciones son unidades reutilizables de código que se pueden utilizar en tus workflows.
+
+- **Variables de entorno y secretos:** Puedes definir variables de entorno y secretos que se pueden utilizar en tu workflow para almacenar información sensible, como contraseñas o tokens de acceso.
+
+- **Matriz de trabajos (matrix):** Si deseas ejecutar un conjunto de trabajos con diferentes configuraciones, puedes utilizar una matriz de trabajos para definir las variaciones.
+
+- **Flujo de ejecución:** Cuando se activa un evento que desencadena el workflow, GitHub Actions ejecuta los jobs y pasos definidos en el archivo de workflow de acuerdo con las especificaciones que has proporcionado.
+
+- **Registro de ejecución:** Después de que se complete la ejecución del workflow, puedes revisar el registro de ejecución para ver el resultado de cada paso y diagnosticar cualquier problema que pueda haber ocurrido.
+
+# 4. Despliegue en Azure
+
+## - Creación de recursos
+
+1. **Servidor MySQL**
+2. **Maquina Virtual**
+3. **Registro de contenedores** (Si se suben las imágenes de Docker a un repositorio Azure)
+4. **Cluster** (Si se va a utilizar Kubernetes para el despliegue)
+
+## - Configuración de recursos
+
+ - **Servidor MySql:** entra en `redes` y activa `Reglas del fireware` y modifícalas según tus preferencias, introduce almenos la ip de la maquina virtual.
+ - **Maquina Virtual:** En `Redes/Configuración de red` crea `ACL del puerto/Regla de puerto de entrada` y añade reglas por cada puerto que vas a usar en tu proyecto.
+ - **Registro de contenedores:** Dirígete a `Configuración/Clave de acceso` y permite la opción `Usuario administrador` y usa las credenciales proporcionadas si necesitas acceder al al registro.
+ - **Cluster:** Pulsa `Conectar` y sigue los pasos que pone en el menú que se desplegará con los comandos necesarios.
+
+## - Despliegue con .jar
+
+1. Ejecuta en tu proyecto `mvn clean install`.
+2. Entra en WinSCP e introduce en la maquina virtual los archivos .jar de tu proyecto que se genera en la carpeta `target` al hacer clean e install.
+3. Entra en Putty, instala java y pon el comando `java -jar (nombre archivo.jar)` para ejecutar el proyecto.
+
+## - Desplegar con Docker Compose
+
+1. Introduce el archivo `docker-compose` en la maquina virtual (puedes eliminar los .jar introducidos en los pasos anteriores)
+2. Si las imágenes de tu `docker-compose` son imágenes construidas en local, haz un build antes de ejecutarlas, si las descargas de docker-hub no hay que hacer el build.
+3. Para ejecutar el proyecto introduce `docker-compose -f docker-compose.yml up`
+
+## - Desplegar con Kubernetes
+
+1. Crea una carpeta `manifest` en la raíz del proyecto dentro de la maquina virtual.
+2. Dentro de ella crea dos archivos:
+ - deployment.yaml: este archivo servirá para desplegar tus servicios. Aqui tienes un ejemplo, [deployment.yaml](https://github.com/anavarrooo/GestionGenericaP/blob/main/manifests/deployment.yaml).
+ - service.yaml: este archivo servira para hacer públicos tus servicios y que se pueda acceder a ellos. Aqui tienes un ejemplo, [service.yaml](https://github.com/anavarrooo/GestionGenericaP/blob/main/manifests/service.yaml).
+3. Entra en el Putty y realiza los siguientes comandos:
+ - `kubectl create ns (nombre del espacio)`: para crear un namespace
+ - `kubectl apply -f deployment.yaml -n (nombre del espacio)`: para levantar los despliegues
+ - `kubectl apply -f service.yaml -n (nombre del espacio)`: para levantar el servicio que hace publico los despliegues
+
+ **Otros comandos utiles:**
+ - `kubectl get namespace`: para ver los namespace disponibles
+ - `kubectl get deployments -n (nombre del espacio)`: para mostrar los despliegues
+ - `kubectl get services -n (nombre del espacio)`: para mostrar los servicios
+ - `kubectl delete deployment -n (nombre del espacio)`: para eliminar el despliegue
+ - `kubectl delete service -n (nombre del espacio)`: para eliminar el servicio
+ - `kubectl describe service (tag dado al service.yaml) -n (nombre del espacio)`: para mostrar informacion de los servicios
+ - `kubectl get pod - n (nombre del espacio)`: muestra la información de un pod
+ - `kubectl logs -n (nombre del espacio) (nombre del pod) (nombre del servicio)`: muestra los logs del servicio
