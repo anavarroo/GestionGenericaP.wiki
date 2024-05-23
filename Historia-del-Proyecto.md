@@ -20,7 +20,7 @@ En cada Spring hemos abarcado las siguientes tareas y tecnologías:
 - Gestión de usuarios (CRUD-Service) + Test Unitarios con JUnit.
 - Instalación, configuración y testeo de SonarLint y SonarQube.
 
-### SPRINT 2 (29 de Abril 04 - 3 de Mayo)
+### SPRINT 2 (29 de Abril - 3 de Mayo)
 
 - Aplicar GitFlow al proyecto para un correcto control de versiones
 - Implementación de Servicio de registro/login (Register-Service) en la aplicación + Spring Security + 2FA con QR.
