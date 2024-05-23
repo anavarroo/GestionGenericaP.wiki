@@ -617,7 +617,7 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 8. Ya lo tienes conectado a tu base de datos SQL en MySQL.
 9. El último paso es crear las querys para la visualización de los datos.
 
-**Casos de usos **
+**Casos de usos**
 
 **Calcular el número de usuarios a través de la  fecha de creación.**
 <img width="725" alt="usuarios creados" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/94a9b727-be47-4c6f-a4d9-4e8f8338cf12">
