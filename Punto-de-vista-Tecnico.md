@@ -1,5 +1,7 @@
 # 1. Arquitectura
 
+## Microservicios
+
 ### **API Gateway**
 - **Artefacto:** api-gateway
 - **Descripción:** API Gateway para el correcto enrrutamiento de los microservicios.
