@@ -310,8 +310,8 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 
 1. Crea una carpeta `manifest` en la raíz del proyecto dentro de la maquina virtual.
 2. Dentro de ella crea dos archivos:
- - deployment.yaml: este archivo servirá para desplegar tus servicios. Aqui tienes un ejemplo, [deployment.yaml](https://github.com/anavarroo/GestionGenericaP/blob/main/manifests/deployment.yaml).
- - service.yaml: este archivo servira para hacer públicos tus servicios y que se pueda acceder a ellos. Aqui tienes un ejemplo, [service.yaml](https://github.com/anavarroo/GestionGenericaP/blob/main/manifests/service.yaml).
+ - deployment.yaml: este archivo servirá para desplegar tus servicios. Aquí tienes un ejemplo, [deployment.yaml](https://github.com/anavarroo/GestionGenericaP/blob/main/manifests/deployment.yaml).
+ - service.yaml: este archivo servira para hacer públicos tus servicios y que se pueda acceder a ellos. Aquí tienes un ejemplo, [service.yaml](https://github.com/anavarroo/GestionGenericaP/blob/main/manifests/service.yaml).
 3. Entra en el Putty y realiza los siguientes comandos:
  - `kubectl create ns (nombre del espacio)`: para crear un namespace
  - `kubectl apply -f deployment.yaml -n (nombre del espacio)`: para levantar los despliegues
@@ -323,6 +323,8 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
  - `kubectl get services -n (nombre del espacio)`: para mostrar los servicios
  - `kubectl delete deployment -n (nombre del espacio)`: para eliminar el despliegue
  - `kubectl delete service -n (nombre del espacio)`: para eliminar el servicio
- - `kubectl describe service (tag dado al service.yaml) -n (nombre del espacio)`: para mostrar informacion de los servicios
+ - `kubectl describe service (tag dado al service.yaml) -n (nombre del espacio)`: para mostrar información de los servicios
  - `kubectl get pod - n (nombre del espacio)`: muestra la información de un pod
  - `kubectl logs -n (nombre del espacio) (nombre del pod) (nombre del servicio)`: muestra los logs del servicio
+
+# 5. Monitorización
