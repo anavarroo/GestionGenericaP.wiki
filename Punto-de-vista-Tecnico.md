@@ -641,6 +641,45 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 
 Con la **programación de Spring Orientada a Aspectos** conseguimos una depuración de los **LOGS** que nos permiten ver detalles e información extra de todas las **REQUESTS** que pasan por la **API Gateway**, que es el punto por donde pasan todas las **REQUESTS**. 
 
+Aquí mostramos un ejemplo: 
+![image](https://github.com/anavarroo/GestionGenericaP/assets/117681310/5d97c28e-05b7-4fe0-bf57-d44314431deb)
+
+Donde con: "c.v.a.aspects.RequestMetricsAspect       : Fecha y hora: 2024-05-23 18:13:23 - IP del cliente: 172.29.0.9 - Request: POST /auth/register [Content-Type: application/json, User-Agent: axios/1.6.8] - Estado: Entrante - Codigo de respuesta: 200 - ID de trace: 4ebf24c2-8fde-4632-acc0-d173c56aed8c - Duracion: 2 ms"
+
+Donde sacamos informacion del log de la Request como: 
+
+**Fecha y hora:**
+
+Indica el momento exacto en el que se registró la solicitud.
+
+**IP del cliente:**
+
+La dirección IP desde la cual se realizó la solicitud.
+
+**Request**:
+
+Detalles de la solicitud HTTP realizada.
+
+**Estado:**
+
+El estado de la solicitud en el momento de registro.
+
+**Código de respuesta:**
+
+El código de estado HTTP que indica el resultado de la solicitud.
+
+**ID de trace:**
+
+Un identificador único para rastrear la solicitud a través del sistema, útil para depuración y monitoreo.
+
+**Duración:**
+
+Descripción: El tiempo que tomó procesar la solicitud.
+
+
+
+
+
 
 
 
