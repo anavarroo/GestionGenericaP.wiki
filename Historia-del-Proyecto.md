@@ -48,7 +48,7 @@ En cada Spring hemos abarcado las siguientes tareas y tecnologías:
 - Auditar todo el trafico REQUESTS de la aplicación con un servicio independiente (Audit-Service)
 - Implementación de aspectos con Spring AOP.
 - Monitorización de los datos con Prometheus.
-- Actualizacion de la documentación.
+- Actualización de la documentación.
 
 
 
