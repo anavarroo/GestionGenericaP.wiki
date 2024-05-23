@@ -385,6 +385,7 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 ## Casos de usos 
 
 ## Calcular el número de usuarios a través de la fecha de creación.
+![Numero de usuarios](https://imgur.com/G5k7WLi)
 ![Número de usuarios](https://imgur.com/G5k7WLi)
 ## Calcular el número de modificaciones de perfiles en la aplicación
 ![Número de modificaciones](https://imgur.com/icg2Eia)
