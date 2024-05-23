@@ -328,3 +328,57 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
  - `kubectl logs -n (nombre del espacio) (nombre del pod) (nombre del servicio)`: muestra los logs del servicio
 
 # 5. Monitorización
+
+## Grafana
+
+## Instalación
+
+1. Visitar grafana.com/grafana/download
+2. Seleccionar Windows y descargar Standalone Windows Binaries
+3. Una vez descargado y descomprimido el archivo, ir a la carpeta bin y ejecutar en administrador tanto grafana.exe como grafana-server.exe
+4. Ir a localhost:3000 y iniciar sesión cuya clave es admin para usuario como para contraseña
+
+## Conectar base de datos de MySQL con Grafana
+
+1. Ir a la carpeta conf
+2. Abrir defaults.ini
+3. En el apartado database añadir los campos de la base de datos
+4. Quita los puntos y coma para que esas líneas de código dejen de estar comentadas.
+5. Volver a ejecutar grafana.exe y grafana-server.exe
+6. Crear un dashboard donde te pedirá configurar una nueva fuente de datos y seleccionarás MySQL y añades los campos que te pide
+7. Hacer click en save&test.
+8. Ya lo tienes conectado a tu base de datos SQL en MySQL.
+9. El último paso es crear las querys para la visualización de los datos.
+
+## Casos de usos 
+
+## Calcular el número de usuarios a través de la fecha de creación.
+![Número de usuarios](https://imgur.com/G5k7WLi)
+## Calcular el número de modificaciones de perfiles en la aplicación
+![Número de usuarios](https://imgur.com/icg2Eia)
+## Calcular el porcentaje de usuarios que crean y modifican en la aplicación anualmente
+![Número de usuarios](https://imgur.com/QwfxzwO)
+## Calcular la edad media de los usuarios 
+![Número de usuarios](https://imgur.com/URRGuIZ)
+## Calcular la hora punta de la creación de usuarios
+![Número de usuarios](https://imgur.com/R2WsSbN)
+## Calcular el número de usuarios entre rangos de edad
+![Número de usuarios](https://imgur.com/7fizk4a)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
