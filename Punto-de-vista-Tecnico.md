@@ -1,6 +1,6 @@
 # 1. Arquitectura
 
-## Microservicios
+## - Microservicios
 
 ### **API Gateway**
 - **Artefacto:** api-gateway
