@@ -607,12 +607,12 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 
 ## Conectar base de datos de MySQL con Grafana
 
-1. Ir a la carpeta conf
+1. Ir a la carpeta CONF del directorio descargado de Grafana
 2. Abrir defaults.ini
 3. En el apartado database añadir los campos de la base de datos
 4. Quita los puntos y coma para que esas líneas de código dejen de estar comentadas.
-5. Volver a ejecutar grafana.exe y grafana-server.exe
-6. Crear un dashboard donde te pedirá configurar una nueva fuente de datos y seleccionarás MySQL y añades los campos que te pide
+5. Volver a ejecutar grafana.exe y grafana-server.exe.
+6. Crear un dashboard donde te pedirá configurar una nueva fuente de datos, seleccionas MySQL y añades los campos que te pide.
 7. Hacer click en save&test.
 8. Ya lo tienes conectado a tu base de datos SQL en MySQL.
 9. El último paso es crear las querys para la visualización de los datos.
