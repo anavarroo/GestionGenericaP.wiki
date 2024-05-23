@@ -621,14 +621,19 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 
 ## Calcular el número de usuarios a través de la  fecha de creación.
 <img width="725" alt="usuarios creados" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/94a9b727-be47-4c6f-a4d9-4e8f8338cf12">
+
 ## Calcular el número de modificaciones de perfiles en la aplicación
 <img width="727" alt="usuarios modificados" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/808a53ef-75f3-4da9-bc35-5e652fe60bba">
+
 ## Calcular el porcentaje de usuarios que crean y modifican en la aplicación anualmente
 <img width="724" alt="BarChart" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/469c03b9-dfe7-4c67-9f5b-dfdb2db3e47b">
+
 ## Calcular la edad media de los usuarios 
 <img width="608" alt="edad" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/60489b71-e856-4abc-bd18-c424c4ffb468">
+
 ## Calcular la hora punta de la creación de usuarios
 <img width="631" alt="hora creacion" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/be489418-7b75-4b97-9b8c-97e3670fbc9c">
+
 ## Calcular el número de usuarios entre rangos de edad
 <img width="628" alt="rango de edad" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/a3824519-a42e-422b-9083-16a9e5c08b33">
 
