@@ -510,7 +510,7 @@ Hay que tener en cuenta que si estas ejecutando Jenkins en tu servidor local (`l
   - Cuando hayas hecho eso Ngrok habrá creado un túnel seguro hacia tu servidor local y te proporciona una URL pública que redirige al servidor local.
   - Por último introduce la url que te proporciona Ngrok en tu webhook.
 
-# - Git Actions
+# - GitHub Actions
 
 ## - Creación del workflow. 
 [Ejemplo workflow](https://github.com/anavarroo/GestionGenericaP/blob/main/.github/workflows/docker-hub.yml)
