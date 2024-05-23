@@ -630,7 +630,7 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 ## Calcular la hora punta de la creación de usuarios
 ![Hora Punta](https://imgur.com/R2WsSbN)
 ## Calcular el número de usuarios entre rangos de edad
-![Rango de Edad](https://imgur.com/7fizk4a)
+[Imgur](https://imgur.com/7fizk4a)
 
 
 
