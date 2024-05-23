@@ -596,7 +596,7 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 
 # 5. Monitorización + AOP
 
-## Grafana
+## - Grafana
 
 **Instalación**
 
@@ -636,6 +636,11 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 
 **Calcular el número de usuarios entre rangos de edad.**
 <img width="628" alt="rango de edad" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/a3824519-a42e-422b-9083-16a9e5c08b33">
+
+## **- Spring AOP**
+
+Con la **programación de Spring Orientada a Aspectos** conseguimos una depuración de los **LOGS** que nos permiten ver detalles e información extra de todas las **REQUESTS** que pasan por la **API Gateway**, que es el punto por donde pasan todas las **REQUESTS**. 
+
 
 
 
