@@ -231,7 +231,8 @@ Hay que tener en cuenta que si estas ejecutando Jenkins en tu servidor local (`l
 
 # - Git Actions
 
-## - Creación del workflow. [Ejemplo workflow](https://github.com/anavarroo/GestionGenericaP/blob/main/.github/workflows/docker-hub.yml)
+## - Creación del workflow. 
+[Ejemplo workflow](https://github.com/anavarroo/GestionGenericaP/blob/main/.github/workflows/docker-hub.yml)
 
 - Crea en la raíz del proyecto una carpeta `.github` y dentro una carpeta `workflows`.
 - Dentro de esta carpeta podrás definir los workflows que necesites. Puedes definir tantos como funciones quieras automatizar. La extensión de este archivo es `.yml`.
