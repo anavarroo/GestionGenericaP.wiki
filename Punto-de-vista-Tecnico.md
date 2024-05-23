@@ -594,18 +594,18 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
  - `kubectl get pod - n (nombre del espacio)`: muestra la información de un pod
  - `kubectl logs -n (nombre del espacio) (nombre del pod) (nombre del servicio)`: muestra los logs del servicio
 
-# 5. Monitorización
+# 5. Monitorización + AOP
 
 ## Grafana
 
-## Instalación
+**Instalación**
 
 1. Visitar grafana.com/grafana/download
 2. Seleccionar Windows y descargar Standalone Windows Binaries
 3. Una vez descargado y descomprimido el archivo, ir a la carpeta bin y ejecutar en administrador tanto grafana.exe como grafana-server.exe
 4. Ir a localhost:3000 y iniciar sesión cuya clave es admin para usuario como para contraseña
 
-## Conectar base de datos de MySQL con Grafana
+**Conectar base de datos de MySQL con Grafana**
 
 1. Ir a la carpeta CONF del directorio descargado de Grafana
 2. Abrir defaults.ini
@@ -617,25 +617,28 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 8. Ya lo tienes conectado a tu base de datos SQL en MySQL.
 9. El último paso es crear las querys para la visualización de los datos.
 
-## Casos de usos 
+**Casos de usos **
 
-## Calcular el número de usuarios a través de la  fecha de creación.
+**Calcular el número de usuarios a través de la  fecha de creación.**
 <img width="725" alt="usuarios creados" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/94a9b727-be47-4c6f-a4d9-4e8f8338cf12">
 
-## Calcular el número de modificaciones de perfiles en la aplicación
+**Calcular el número de modificaciones de perfiles en la aplicación**
 <img width="727" alt="usuarios modificados" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/808a53ef-75f3-4da9-bc35-5e652fe60bba">
 
-## Calcular el porcentaje de usuarios que crean y modifican en la aplicación anualmente
+**Calcular el porcentaje de usuarios que crean y modifican en la aplicación anualmente**
 <img width="724" alt="BarChart" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/469c03b9-dfe7-4c67-9f5b-dfdb2db3e47b">
 
-## Calcular la edad media de los usuarios 
+**Calcular la edad media de los usuarios **
 <img width="608" alt="edad" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/60489b71-e856-4abc-bd18-c424c4ffb468">
 
-## Calcular la hora punta de la creación de usuarios
+**Calcular la hora punta de la creación de usuarios**
 <img width="631" alt="hora creacion" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/be489418-7b75-4b97-9b8c-97e3670fbc9c">
 
-## Calcular el número de usuarios entre rangos de edad
+**Calcular el número de usuarios entre rangos de edad**
 <img width="628" alt="rango de edad" src="https://github.com/anavarroo/GestionGenericaP/assets/117476105/a3824519-a42e-422b-9083-16a9e5c08b33">
+
+
+
 
 
 
