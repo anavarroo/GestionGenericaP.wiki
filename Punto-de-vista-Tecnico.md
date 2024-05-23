@@ -45,7 +45,7 @@ En el archivo de configuración `application.yml`, se definen las rutas y los mi
 - Cada ruta está asociada a un microservicio específico, y se especifica el filtro de autenticación `AuthenticationFilter` para las rutas que requieren autenticación JWT.
 
 
-##@ **Eureka Server (Discovery Server)**
+### **Eureka Server (Discovery Server)**
 - **Artefacto:** discovery-server
 - **Descripción:** Servidor de descubrimiento de servicios y balanceador de carga(Eureka Server).
 - **Dependencias:**
@@ -134,7 +134,7 @@ El Servicio CRUD de Usuarios proporciona operaciones para crear, leer, actualiza
 
 Este flujo se repite para otras operaciones como actualización, eliminación y consulta de usuarios, manteniendo un registro de auditoría de las acciones realizadas en el sistema.
 
-#### Spring Security en CRUD Service
+**Spring Security en CRUD Service**
 
 **JWTAuthenticationFilter**
 - **Propósito**: Este filtro maneja la autenticación basada en JWT para las solicitudes entrantes.
@@ -299,7 +299,7 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
 - **Objetivo**: Controlador para la gestión de autenticación.
 
 
-##**Audit Service**
+## **Audit Service**
 - **Artefacto:** audit-service
 - **Descripción:** Servicio para gestionar la auditoría de usuarios.
 - **Dependencias:**
