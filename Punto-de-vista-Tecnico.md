@@ -1,6 +1,6 @@
 # 1. Arquitectura
 
-## **API Gateway**
+### **API Gateway**
 - **Artefacto:** api-gateway
 - **Descripción:** API Gateway para el correcto enrrutamiento de los microservicios.
 - **Dependencias:**
@@ -45,7 +45,7 @@ En el archivo de configuración `application.yml`, se definen las rutas y los mi
 - Cada ruta está asociada a un microservicio específico, y se especifica el filtro de autenticación `AuthenticationFilter` para las rutas que requieren autenticación JWT.
 
 
-## **Eureka Server (Discovery Server)**
+##@ **Eureka Server (Discovery Server)**
 - **Artefacto:** discovery-server
 - **Descripción:** Servidor de descubrimiento de servicios y balanceador de carga(Eureka Server).
 - **Dependencias:**
@@ -80,7 +80,7 @@ En el archivo de configuración `application.properties`, se especifican las con
 Estas configuraciones definen el comportamiento y la funcionalidad del servidor de descubrimiento Eureka.
 
 
-## **CRUD Service**
+### **CRUD Service**
 - **Artefacto:** CRUD-service
 - **Descripción:** Microservicio de CRUD de usuarios.
 - **Dependencias:**
@@ -136,7 +136,7 @@ Este flujo se repite para otras operaciones como actualización, eliminación y 
 
 #### Spring Security en CRUD Service
 
-#### JWTAuthenticationFilter
+**JWTAuthenticationFilter**
 - **Propósito**: Este filtro maneja la autenticación basada en JWT para las solicitudes entrantes.
 - **Proceso**:
   1. Extrae el token del encabezado de autorización de la solicitud HTTP.
@@ -146,7 +146,7 @@ Este flujo se repite para otras operaciones como actualización, eliminación y 
   - `doFilterInternal`: Procesa las solicitudes entrantes, extrae y valida los tokens JWT.
   - `getTokenFromRequest`: Extrae el token del encabezado de autorización de la solicitud.
 
-#### JWTServiceI y JWTServiceImpl
+**JWTServiceI y JWTServiceImpl**
 - **Propósito**: Define y proporciona servicios para la generación, validación y manipulación de tokens JWT.
 - **Funcionalidades**:
   - Generación de tokens JWT para usuarios.
@@ -156,7 +156,7 @@ Este flujo se repite para otras operaciones como actualización, eliminación y 
   - `getToken`: Genera un token JWT para un usuario dado.
   - `isTokenValid`: Verifica si un token JWT dado es válido para un UserDetails específico.
 
-#### ApplicationConfig
+**ApplicationConfig**
 - **Propósito**: Configura los beans necesarios para la autenticación, como el gestor de autenticación, el proveedor de autenticación personalizado, el servicio de detalles de usuario y el codificador de contraseñas.
 - **Beans**:
   - `authenticationManager`: Obtiene el gestor de autenticación.
@@ -164,7 +164,7 @@ Este flujo se repite para otras operaciones como actualización, eliminación y 
   - `userDetailsService`: Proporciona un servicio de detalles de usuario personalizado.
   - `passwordEncoder`: Proporciona un codificador de contraseñas.
 
-#### SecurityConfig
+**SecurityConfig**
 - **Propósito**: Configura la seguridad HTTP para la aplicación, incluida la autorización de rutas y la adición del filtro de autenticación JWT.
 - **Configuraciones**:
   - Deshabilita CSRF.
@@ -196,9 +196,9 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
   - dev.samstevens.totp
   - jacoco-maven-plugin
 
-#### Modelos de Persistencia
+**Modelos de Persistencia**
 
-#### User
+**User**
 - **Propósito**: Representa los datos de un usuario en el sistema.
 - **Atributos**:
   - `id`: Identificador único del usuario.
@@ -212,17 +212,17 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
   - `secret`: Clave secreta para la autenticación de doble factor.
   - `createDate`, `editionDate`: Fechas de creación y edición del usuario.
 
-#### UserDtoRegister
+**UserDtoRegister**
 - **Propósito**: DTO para registrar nuevos usuarios.
 - **Atributos**:
   - `nombre`, `apellidos`, `correo`: Detalles personales y correo electrónico del usuario.
   - `mfaEnabled`, `secret`: Configuración de autenticación de doble factor.
 
-#### UserDto
+**UserDto**
 - **Propósito**: DTO para representar los datos del usuario.
 - **Atributos**: Similar a UserDtoRegister, incluyendo detalles personales, contacto, configuración de doble factor, y secreto.
 
-#### AuditingDataDto
+**AuditingDataDto**
 - **Propósito**: DTO para datos de auditoría.
 - **Atributos**:
   - `id`: Identificador único del registro de auditoría.
@@ -230,40 +230,40 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
   - `createdDate`: Fecha de creación de la entrada de auditoría.
   - `typeRequest`: Tipo de solicitud auditada.
 
-#### Manejo de Excepciones
+**Manejo de Excepciones**
 
-#### CustomExceptionHandler
+**CustomExceptionHandler**
 - **Propósito**: Maneja las excepciones personalizadas lanzadas en la aplicación.
 - **Excepciones Manejadas**:
   - `UsernameNotFoundException`: Maneja la excepción cuando no se encuentra un usuario.
   - `UsuarioNoHabilitadoExeption`: Maneja la excepción cuando un usuario no está habilitado.
 
-#### Configuración y Cliente HTTP
+**Configuración y Cliente HTTP**
 
-#### AppConfig
+**AppConfig**
 - **Propósito**: Configura beans necesarios para la aplicación.
 - **Beans**:
   - `restTemplate`: Configura un bean RestTemplate para realizar solicitudes HTTP.
 
-#### RestClient
+**RestClient**
 - **Propósito**: Cliente HTTP para enviar datos de auditoría al servicio de auditoría.
 - **Funcionalidades**:
   - `sendAudit`: Envía datos de auditoría al servicio de auditoría.
 
-#### Clase `AuthResponse`
+**Clase `AuthResponse`**
 - **Objetivo**: Representa una respuesta de autenticación.
 - **Atributos**:
   - `token`: El token de autenticación generado.
   - `mfaEnabled`: Indica si la autenticación multifactor está habilitada.
   - `secretImageUri`: URI de la imagen secreta utilizada para la autenticación multifactor.
 
-#### Clase `LoginRequest`
+**Clase `LoginRequest`**
 - **Objetivo**: Representa una solicitud de inicio de sesión.
 - **Atributos**:
   - `correo`: El nombre de usuario o correo electrónico proporcionado en la solicitud de inicio de sesión.
   - `contrasena`: La contraseña proporcionada en la solicitud de inicio de sesión.
 
-#### Clase `RegisterRequest`
+**Clase `RegisterRequest`**
 - **Objetivo**: Representa una solicitud de registro enviada por el usuario.
 - **Atributos**:
   - `nombre`: El nombre proporcionado en la solicitud de registro.
@@ -277,29 +277,29 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
   - `mfaEnabled`: Indica si la autenticación multifactor está habilitada en la solicitud de registro.
   - `secret`: El secreto para la autenticación multifactor proporcionado en la solicitud de registro.
 
-#### Clase `VerificationRequest`
+**Clase `VerificationRequest`**
 - **Objetivo**: Representa una solicitud de verificación.
 - **Atributos**:
   - `email`: El correo electrónico para la verificación.
   - `code`: El código de verificación.
 
-#### Clase `JWTAuthenticationFilter`
+**Clase `JWTAuthenticationFilter**`
 - **Objetivo**: Filtro para autenticación basada en JWT. Extrae el token del encabezado de autorización, valida el token y establece la autenticación en el contexto de seguridad.
 
-#### Clase `AuthServiceImpl`
+**Clase `AuthServiceImpl`**
 - **Objetivo**: Implementación del servicio de autenticación.
 
-#### Clase `JWTServiceImpl`
+**Clase `JWTServiceImpl`**
 - **Objetivo**: Implementación del servicio para la gestión de tokens JWT.
 
-#### Clase `TwoFactorAuthenticationService`
+**Clase `TwoFactorAuthenticationService`**
 - **Objetivo**: Servicio para la autenticación de dos factores (2FA).
 
-#### Clase `AuthController`
+**Clase `AuthController`**
 - **Objetivo**: Controlador para la gestión de autenticación.
 
 
-### **Audit Service**
+##**Audit Service**
 - **Artefacto:** audit-service
 - **Descripción:** Servicio para gestionar la auditoría de usuarios.
 - **Dependencias:**
@@ -313,11 +313,11 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
   - Spring Cloud Commons
   - Spring Cloud Starter Netflix Eureka Client
 
-#### Funcionamiento de la Clase de Auditoría de Usuarios
+**Funcionamiento de la Clase de Auditoría de Usuarios**
 
 La clase de auditoría de usuarios es un componente diseñado para registrar información sobre las acciones realizadas por los usuarios en un sistema. Este registro es fundamental para mantener un seguimiento de las actividades del usuario y puede ser utilizado para diversos fines, como la seguridad, la resolución de problemas y la generación de informes.
 
-#### Componentes Principales
+**Componentes Principales**
 
 1. **Modelo de Auditoría (`AuditingData`)**:
    - Este modelo define la estructura de los datos que se registrarán durante la auditoría. Contiene campos como el ID de la auditoría, el autor de la acción, la fecha de creación y el tipo de solicitud (endpoint) realizada.
@@ -335,7 +335,7 @@ La clase de auditoría de usuarios es un componente diseñado para registrar inf
    - El controlador maneja las solicitudes HTTP relacionadas con la auditoría de usuarios. En este caso, el controlador tiene un punto final (`/api/audit`) para recibir y procesar las solicitudes de auditoría mediante el método `createAudit`.
    - El controlador utiliza el servicio de auditoría para guardar los datos de auditoría recibidos en el cuerpo de la solicitud HTTP.
 
-#### Flujo de Funcionamiento
+**Flujo de Funcionamiento**
 
 1. Cuando se realiza una solicitud HTTP POST al punto final `/api/audit`, el controlador `AuditingController` captura la solicitud.
 2. El controlador extrae los datos de auditoría del cuerpo de la solicitud y los pasa al servicio de auditoría (`AuditingServiceImpl`).
