@@ -1,6 +1,6 @@
 # 1. Arquitectura
 
-### **API Gateway**
+## **API Gateway**
 - **Artefacto:** api-gateway
 - **Descripción:** API Gateway para el correcto enrrutamiento de los microservicios.
 - **Dependencias:**
@@ -15,11 +15,11 @@
   - jjwt-jackson
   - Spring Boot Starter Webflux
 
-#### Configuración de `RestTemplate` en `AppConfig`
+**Configuración de `RestTemplate` en `AppConfig`**
 
 En el archivo `AppConfig`, se define un bean de `RestTemplate`. Este bean se utiliza para realizar solicitudes HTTP desde el API Gateway a los microservicios detrás de él.
 
-#### Filtro de autenticación en `AuthenticationFilter`
+**Filtro de autenticación en `AuthenticationFilter`**
 
 El filtro `AuthenticationFilter` se encarga de la autenticación de las solicitudes entrantes.
 - Extiende la clase `AbstractGatewayFilterFactory`, que es una clase base para la creación de filtros personalizados en Spring Cloud Gateway.
@@ -28,24 +28,24 @@ El filtro `AuthenticationFilter` se encarga de la autenticación de las solicitu
 - Luego, el filtro valida el token JWT utilizando el objeto `JwtUtil`. Si el token no es válido, se lanza una excepción indicando acceso no autorizado.
 - Finalmente, el filtro llama a `chain.filter(exchange)` para pasar la solicitud al siguiente filtro en la cadena de filtros.
 
-#### Validación de rutas en `RouteValidator`
+**Validación de rutas en `RouteValidator`**
 
 La clase `RouteValidator` define una lista de rutas que no requieren autenticación. Estas rutas son accesibles públicamente y no necesitan un token de autorización.
 - El predicado `isSecured` se utiliza para verificar si una solicitud necesita autenticación o no. Si la ruta de la solicitud coincide con alguna de las rutas públicas definidas, se considera no asegurada y no se aplica el filtro de autenticación.
 
-#### Utilidad JWT en `JwtUtil`
+**Utilidad JWT en `JwtUtil`**
 
 `JwtUtil` proporciona métodos para validar tokens JWT.
 - El método `validateToken` se encarga de validar un token JWT utilizando la clave secreta definida en `SECRET`.
 - La clave secreta se obtiene utilizando el método `getSignKey()` que decodifica la clave en formato Base64.
 
-#### Configuración de rutas en el archivo `application.yml`
+**Configuración de rutas en el archivo `application.yml`**
 
 En el archivo de configuración `application.yml`, se definen las rutas y los microservicios correspondientes a las que se redirigirán las solicitudes.
 - Cada ruta está asociada a un microservicio específico, y se especifica el filtro de autenticación `AuthenticationFilter` para las rutas que requieren autenticación JWT.
 
 
-### **Eureka Server (Discovery Server)**
+## **Eureka Server (Discovery Server)**
 - **Artefacto:** discovery-server
 - **Descripción:** Servidor de descubrimiento de servicios y balanceador de carga(Eureka Server).
 - **Dependencias:**
@@ -55,21 +55,21 @@ En el archivo de configuración `application.yml`, se definen las rutas y los mi
   - Project Lombok
   - Spring Boot Starter Test
 
-#### Servidor de Descubrimiento Eureka
+**Servidor de Descubrimiento Eureka**
 
 El servidor de descubrimiento Eureka es una parte fundamental de la arquitectura de microservicios. Permite a los microservicios registrarse y descubrir otros servicios en el entorno.
 
-#### Clase principal `DiscoveryServerApplication`
+**Clase principal `DiscoveryServerApplication`**
 
 En la clase `DiscoveryServerApplication`, se configura y arranca el servidor de descubrimiento Eureka.
 - `@SpringBootApplication`: Anota la clase como una aplicación Spring Boot.
 - `@EnableEurekaServer`: Habilita el servidor de descubrimiento Eureka en esta aplicación.
 
-#### Método `main()`
+**Método `main()`**
 
 El método `main()` inicia la aplicación Spring Boot, lo que inicia el servidor de descubrimiento Eureka.
 
-#### Configuración en el archivo `application.properties`
+**Configuración en el archivo `application.properties`**
 
 En el archivo de configuración `application.properties`, se especifican las configuraciones relacionadas con el servidor de descubrimiento Eureka.
 - `spring.application.name=discovery-server`: Establece el nombre de la aplicación como "discovery-server".
@@ -80,7 +80,7 @@ En el archivo de configuración `application.properties`, se especifican las con
 Estas configuraciones definen el comportamiento y la funcionalidad del servidor de descubrimiento Eureka.
 
 
-### **CRUD Service**
+## **CRUD Service**
 - **Artefacto:** CRUD-service
 - **Descripción:** Microservicio de CRUD de usuarios.
 - **Dependencias:**
@@ -99,11 +99,11 @@ Estas configuraciones definen el comportamiento y la funcionalidad del servidor 
   - jjwt-jackson
   - jacoco-maven-plugin
 
-#### Funcionamiento del Servicio CRUD de Usuarios
+**Funcionamiento del Servicio CRUD de Usuarios**
 
 El Servicio CRUD de Usuarios proporciona operaciones para crear, leer, actualizar y eliminar usuarios en un sistema. Este servicio está diseñado para gestionar la persistencia de los datos de usuario, así como para proporcionar funcionalidades relacionadas con la gestión de usuarios, como la aprobación de registros y la consulta de usuarios por diferentes criterios.
 
-#### Componentes Principales
+**Componentes Principales**
 
 1. **Modelo de Usuario (`User`)**:
    - Este modelo representa la estructura de los datos de usuario y se mapea a una tabla en la base de datos mediante JPA.
@@ -126,7 +126,7 @@ El Servicio CRUD de Usuarios proporciona operaciones para crear, leer, actualiza
    - Este cliente se encarga de enviar datos de auditoría al servicio de auditoría.
    - Utiliza `RestTemplate` para realizar solicitudes HTTP al servicio de auditoría y enviar objetos de datos de auditoría.
 
-#### Flujo de Funcionamiento
+**Flujo de Funcionamiento**
 
 1. Cuando se realiza una solicitud HTTP POST al punto final `/api/v1/usuarios/crear`, el controlador `UserController` captura la solicitud y llama al método `crearUsuario` del servicio de usuarios.
 2. El servicio de usuarios (`UserServiceImp`) encripta la contraseña del usuario, guarda el usuario en la base de datos a través del repositorio de usuarios y envía datos de auditoría al servicio de auditoría utilizando el cliente de auditoría (`RestClient`).
