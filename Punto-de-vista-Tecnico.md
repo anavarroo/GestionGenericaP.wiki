@@ -2,7 +2,7 @@
 
 ## - Microservicios
 
-### **API Gateway**
+### **- API Gateway**
 - **Artefacto:** api-gateway
 - **Descripción:** API Gateway para el correcto enrrutamiento de los microservicios.
 - **Dependencias:**
@@ -82,7 +82,7 @@ En el archivo de configuración `application.properties`, se especifican las con
 Estas configuraciones definen el comportamiento y la funcionalidad del servidor de descubrimiento Eureka.
 
 
-### **CRUD Service**
+### **- CRUD Service**
 - **Artefacto:** CRUD-service
 - **Descripción:** Microservicio de CRUD de usuarios.
 - **Dependencias:**
@@ -301,7 +301,7 @@ Este código implementa la autenticación basada en JWT con Spring Security en u
 - **Objetivo**: Controlador para la gestión de autenticación.
 
 
-### **Audit-Service**
+### **- Audit-Service**
 - **Artefacto:** audit-service
 - **Descripción:** Servicio para gestionar la auditoría de usuarios.
 - **Dependencias:**
