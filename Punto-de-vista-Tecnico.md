@@ -46,6 +46,83 @@
   - jjwt-jackson
   - jacoco-maven-plugin
 
+#### Funcionamiento del Servicio CRUD de Usuarios
+
+El Servicio CRUD de Usuarios proporciona operaciones para crear, leer, actualizar y eliminar usuarios en un sistema. Este servicio está diseñado para gestionar la persistencia de los datos de usuario, así como para proporcionar funcionalidades relacionadas con la gestión de usuarios, como la aprobación de registros y la consulta de usuarios por diferentes criterios.
+
+#### Componentes Principales
+
+1. **Modelo de Usuario (`User`)**:
+   - Este modelo representa la estructura de los datos de usuario y se mapea a una tabla en la base de datos mediante JPA.
+   - Contiene campos como nombre, apellidos, edad, correo electrónico, dirección, teléfono, contraseña y fechas de creación y edición.
+   - Implementa la interfaz `UserDetails` de Spring Security para permitir la integración con la autenticación y autorización.
+
+2. **Repositorio de Usuarios (`UserRepositoryI`)**:
+   - Este repositorio define métodos para realizar operaciones CRUD en la base de datos relacionadas con los usuarios.
+   - Proporciona métodos para buscar usuarios por diferentes criterios como nombre, apellidos, correo electrónico, etc.
+
+3. **Servicio de Usuarios (`UserServiceI` y `UserServiceImp`)**:
+   - La interfaz `UserServiceI` define métodos para realizar operaciones relacionadas con la gestión de usuarios.
+   - La clase `UserServiceImp` proporciona la implementación concreta de estos métodos, incluyendo la creación, actualización, eliminación y consulta de usuarios.
+
+4. **Controlador de Usuarios (`UserController`)**:
+   - Este controlador maneja las solicitudes HTTP relacionadas con la gestión de usuarios.
+   - Define puntos finales para crear, actualizar, eliminar y consultar usuarios, así como para aprobar registros pendientes.
+
+5. **Cliente de Auditoría (`RestClient`)**:
+   - Este cliente se encarga de enviar datos de auditoría al servicio de auditoría.
+   - Utiliza `RestTemplate` para realizar solicitudes HTTP al servicio de auditoría y enviar objetos de datos de auditoría.
+
+#### Flujo de Funcionamiento
+
+1. Cuando se realiza una solicitud HTTP POST al punto final `/api/v1/usuarios/crear`, el controlador `UserController` captura la solicitud y llama al método `crearUsuario` del servicio de usuarios.
+2. El servicio de usuarios (`UserServiceImp`) encripta la contraseña del usuario, guarda el usuario en la base de datos a través del repositorio de usuarios y envía datos de auditoría al servicio de auditoría utilizando el cliente de auditoría (`RestClient`).
+3. Una vez completada la operación, se devuelve una respuesta HTTP con el objeto de usuario creado y un código de estado 201 (CREATED).
+
+Este flujo se repite para otras operaciones como actualización, eliminación y consulta de usuarios, manteniendo un registro de auditoría de las acciones realizadas en el sistema.
+
+#### Spring Security en CRUD Service
+
+#### JWTAuthenticationFilter
+- **Propósito**: Este filtro maneja la autenticación basada en JWT para las solicitudes entrantes.
+- **Proceso**:
+  1. Extrae el token del encabezado de autorización de la solicitud HTTP.
+  2. Si no se proporciona ningún token, permite que la solicitud continúe sin autenticación.
+  3. Si se proporciona un token, valida su autenticidad y establece la autenticación en el contexto de seguridad si es válido.
+- **Métodos clave**:
+  - `doFilterInternal`: Procesa las solicitudes entrantes, extrae y valida los tokens JWT.
+  - `getTokenFromRequest`: Extrae el token del encabezado de autorización de la solicitud.
+
+#### JWTServiceI y JWTServiceImpl
+- **Propósito**: Define y proporciona servicios para la generación, validación y manipulación de tokens JWT.
+- **Funcionalidades**:
+  - Generación de tokens JWT para usuarios.
+  - Verificación de la validez del token para un UserDetails específico.
+  - Extracción de reclamos del token JWT.
+- **Métodos clave**:
+  - `getToken`: Genera un token JWT para un usuario dado.
+  - `isTokenValid`: Verifica si un token JWT dado es válido para un UserDetails específico.
+
+#### ApplicationConfig
+- **Propósito**: Configura los beans necesarios para la autenticación, como el gestor de autenticación, el proveedor de autenticación personalizado, el servicio de detalles de usuario y el codificador de contraseñas.
+- **Beans**:
+  - `authenticationManager`: Obtiene el gestor de autenticación.
+  - `authenticationProvider`: Proporciona un proveedor de autenticación personalizado.
+  - `userDetailsService`: Proporciona un servicio de detalles de usuario personalizado.
+  - `passwordEncoder`: Proporciona un codificador de contraseñas.
+
+#### SecurityConfig
+- **Propósito**: Configura la seguridad HTTP para la aplicación, incluida la autorización de rutas y la adición del filtro de autenticación JWT.
+- **Configuraciones**:
+  - Deshabilita CSRF.
+  - Autoriza ciertas rutas sin autenticación.
+  - Configura la política de creación de sesiones como STATELESS.
+  - Agrega el filtro de autenticación JWT antes del filtro de autenticación por nombre de usuario y contraseña.
+
+Este código implementa la autenticación basada en JWT con Spring Security en un servicio CRUD.
+
+
+
 ### **Register Service**
 - **Artefacto:** register-service
 - **Descripción:** Microservicio de registro y login.
