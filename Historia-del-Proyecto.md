@@ -49,6 +49,7 @@ Automatización donde por cada COMMIT al repositorio de GitHub, se ejecuta el Pi
 - Auditar todo el trafico REQUESTS de la aplicación con un servicio independiente (Audit-Service)
 - Implementación de aspectos con Spring AOP.
 - Monitorización de los datos con Prometheus.
+- Actualizcion de la documentación.
 
 
 
