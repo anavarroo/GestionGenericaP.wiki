@@ -2,7 +2,7 @@ En este apartado describimos la historia del proyecto. Su organización, duraci�
 
 Este proyecto comenzó el 22/04/24 y terminará el 12/06/24.
 
-Para el desarrollo del mismo hemos seguido la Metodología Ágil SCRUM y usado la herramientas Trello, dividiéndonos la carga de trabajo en Sprints de 1 semana aproximadamente. Estos periodos de tiempo los organizamos de la siguiente manera:  
+Para el desarrollo del mismo hemos seguido la Metodología Ágil SCRUM y usado la herramienta Trello, dividiéndonos la carga de trabajo en Sprints de 1 semana aproximadamente. Estos periodos de tiempo los organizamos de la siguiente manera:  
 
 - Comienzo del Sprint, reunión mas extensa donde tratamos: 
   - Review/Demo del Sprint anterior
