@@ -1,1 +1,1 @@
-a
+Para el desarrollo de este proyecto hemos seguido la Metodología Ágil SCRUM 
