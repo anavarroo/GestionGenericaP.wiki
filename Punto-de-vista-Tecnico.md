@@ -17,6 +17,36 @@
   - jjwt-jackson
   - Spring Boot Starter Webflux
 
+#### Configuración de `RestTemplate` en `AppConfig`
+
+En el archivo `AppConfig`, se define un bean de `RestTemplate`. Este bean se utiliza para realizar solicitudes HTTP desde el API Gateway a los microservicios detrás de él.
+
+#### Filtro de autenticación en `AuthenticationFilter`
+
+El filtro `AuthenticationFilter` se encarga de la autenticación de las solicitudes entrantes.
+- Extiende la clase `AbstractGatewayFilterFactory`, que es una clase base para la creación de filtros personalizados en Spring Cloud Gateway.
+- El método `apply()` implementa la lógica de filtrado. Verifica si la solicitud entrante está asegurada y si contiene un token de autorización en la cabecera.
+- Si la solicitud está asegurada y no contiene un token de autorización, se lanza una excepción indicando que falta el encabezado de autorización.
+- Luego, el filtro valida el token JWT utilizando el objeto `JwtUtil`. Si el token no es válido, se lanza una excepción indicando acceso no autorizado.
+- Finalmente, el filtro llama a `chain.filter(exchange)` para pasar la solicitud al siguiente filtro en la cadena de filtros.
+
+#### Validación de rutas en `RouteValidator`
+
+La clase `RouteValidator` define una lista de rutas que no requieren autenticación. Estas rutas son accesibles públicamente y no necesitan un token de autorización.
+- El predicado `isSecured` se utiliza para verificar si una solicitud necesita autenticación o no. Si la ruta de la solicitud coincide con alguna de las rutas públicas definidas, se considera no asegurada y no se aplica el filtro de autenticación.
+
+#### Utilidad JWT en `JwtUtil`
+
+`JwtUtil` proporciona métodos para validar tokens JWT.
+- El método `validateToken` se encarga de validar un token JWT utilizando la clave secreta definida en `SECRET`.
+- La clave secreta se obtiene utilizando el método `getSignKey()` que decodifica la clave en formato Base64.
+
+#### Configuración de rutas en el archivo `application.yml`
+
+En el archivo de configuración `application.yml`, se definen las rutas y los microservicios correspondientes a las que se redirigirán las solicitudes.
+- Cada ruta está asociada a un microservicio específico, y se especifica el filtro de autenticación `AuthenticationFilter` para las rutas que requieren autenticación JWT.
+
+
 ### **Eureka Server (Discovery Server)**
 - **Artefacto:** discovery-server
 - **Descripción:** Servidor de descubrimiento de servicios y balanceador de carga(Eureka Server).
@@ -26,6 +56,31 @@
   - Spring Boot Configuration Processor
   - Project Lombok
   - Spring Boot Starter Test
+
+#### Servidor de Descubrimiento Eureka
+
+El servidor de descubrimiento Eureka es una parte fundamental de la arquitectura de microservicios. Permite a los microservicios registrarse y descubrir otros servicios en el entorno.
+
+#### Clase principal `DiscoveryServerApplication`
+
+En la clase `DiscoveryServerApplication`, se configura y arranca el servidor de descubrimiento Eureka.
+- `@SpringBootApplication`: Anota la clase como una aplicación Spring Boot.
+- `@EnableEurekaServer`: Habilita el servidor de descubrimiento Eureka en esta aplicación.
+
+#### Método `main()`
+
+El método `main()` inicia la aplicación Spring Boot, lo que inicia el servidor de descubrimiento Eureka.
+
+#### Configuración en el archivo `application.properties`
+
+En el archivo de configuración `application.properties`, se especifican las configuraciones relacionadas con el servidor de descubrimiento Eureka.
+- `spring.application.name=discovery-server`: Establece el nombre de la aplicación como "discovery-server".
+- `eureka.client.register-with-eureka: false`: Indica que este servidor de descubrimiento no se registrará con otro servidor de descubrimiento.
+- `eureka.client.fetch-registry: false`: Indica que este servidor de descubrimiento no recuperará registros de otros servidores de descubrimiento.
+- `server.port: 8761`: Especifica el puerto en el que se ejecutará el servidor de descubrimiento Eureka.
+
+Estas configuraciones definen el comportamiento y la funcionalidad del servidor de descubrimiento Eureka.
+
 
 ### **CRUD Service**
 - **Artefacto:** CRUD-service
