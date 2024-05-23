@@ -125,7 +125,7 @@ Para tener un código de calidad, implementamos SonarQube donde comprobamos buen
 - Por último, tenemos `ENTRYPOINT ["java", "-jar", "nombreArchivo.jar"]`. Esto significa que nuestra aplicación Spring Boot se ejecutará cuando se inicie el contenedor Docker.
 
 ## - Docker Compose
-[Ver archivo docker-compose.yml](https://github.com/anavarrooo/GestionGenericaP/blob/main/docker-compose.yml)
+[Ver archivo docker-compose.yml](https://github.com/anavarroo/GestionGenericaP/blob/main/docker-compose.yml)
 - `version`: '4'. Este indica la versión de Docker Compose que se utilizará para interpretar el archivo. En este caso, se está utilizando la versión 4 de Docker Compose.
 - `services`:
   Aquí comienza la sección donde se definen los servicios que se ejecutarán como contenedores Docker.
@@ -231,7 +231,7 @@ Hay que tener en cuenta que si estas ejecutando Jenkins en tu servidor local (`l
 
 # - Git Actions
 
-## - Creación del workflow. [Ejemplo workflow](https://github.com/anavarrooo/GestionGenericaP/blob/main/.github/workflows/docker-hub.yml)
+## - Creación del workflow. [Ejemplo workflow](https://github.com/anavarroo/GestionGenericaP/blob/main/.github/workflows/docker-hub.yml)
 
 - Crea en la raíz del proyecto una carpeta `.github` y dentro una carpeta `workflows`.
 - Dentro de esta carpeta podrás definir los workflows que necesites. Puedes definir tantos como funciones quieras automatizar. La extensión de este archivo es `.yml`.
@@ -295,8 +295,8 @@ El archivo de workflow en GitHub Actions (normalmente con extensión `.yml`) es 
 
 1. Crea una carpeta `manifest` en la raíz del proyecto dentro de la maquina virtual.
 2. Dentro de ella crea dos archivos:
- - deployment.yaml: este archivo servirá para desplegar tus servicios. Aqui tienes un ejemplo, [deployment.yaml](https://github.com/anavarrooo/GestionGenericaP/blob/main/manifests/deployment.yaml).
- - service.yaml: este archivo servira para hacer públicos tus servicios y que se pueda acceder a ellos. Aqui tienes un ejemplo, [service.yaml](https://github.com/anavarrooo/GestionGenericaP/blob/main/manifests/service.yaml).
+ - deployment.yaml: este archivo servirá para desplegar tus servicios. Aqui tienes un ejemplo, [deployment.yaml](https://github.com/anavarroo/GestionGenericaP/blob/main/manifests/deployment.yaml).
+ - service.yaml: este archivo servira para hacer públicos tus servicios y que se pueda acceder a ellos. Aqui tienes un ejemplo, [service.yaml](https://github.com/anavarroo/GestionGenericaP/blob/main/manifests/service.yaml).
 3. Entra en el Putty y realiza los siguientes comandos:
  - `kubectl create ns (nombre del espacio)`: para crear un namespace
  - `kubectl apply -f deployment.yaml -n (nombre del espacio)`: para levantar los despliegues
